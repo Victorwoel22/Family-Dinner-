@@ -17,8 +17,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @page{size:A4 portrait;margin:12mm}
 @media print{body{background:#ffffff}.no-print{display:none !important}.print-bg{background:#ffffff !important;padding:0 !important;min-height:0 !important}.sheet{width:auto !important;max-width:none !important;padding:0 !important}.prow{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<style>
+#sync-bar{background:#2b5c8a;color:#ffffff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px}
+#sync-bar .sync-inner{max-width:1280px;margin:0 auto;padding:8px clamp(12px,4vw,24px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#sync-bar .sync-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+#sync-bar label{display:flex;flex-direction:column;gap:2px;font-weight:500}
+#sync-bar input{height:40px;border:none;padding:0 10px;font-size:16px;min-width:0;width:min(260px,70vw)}
+#sync-bar button{height:40px;padding:0 16px;border-radius:30px;border:1px solid #ffffff;background:#ffffff;color:#111111;font-size:14px;font-weight:500;cursor:pointer}
+#sync-bar .sync-dot{width:10px;height:10px;border-radius:50%;background:#7fe0a6}
+#sync-bar .sync-code{opacity:.85}
+#sync-bar .sync-err{flex-basis:100%;color:#ffffff;font-weight:500}
+@media print{#sync-bar{display:none}}
+</style>
 </head>
 <body>
+<div id="sync-bar"></div>
 <div id="app"></div>
 <template id="app-template">
 <div style="min-height: 100vh; background: #f3f4f5; color: #111111; font-family: &quot;Helvetica Now Text&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5">
@@ -592,7 +605,7 @@ Family favourite (comes up more often)
   function schedule() {
     if (pending) return;
     pending = true;
-    Promise.resolve().then(function () { render(); if (comp.componentDidUpdate) comp.componentDidUpdate(); });
+    Promise.resolve().then(function () { render(); if (comp.componentDidUpdate) comp.componentDidUpdate(); if (window.__dcAfterUpdate) window.__dcAfterUpdate(); });
   }
   window.DCLogic.prototype.setState = function (o) {
     Object.assign(this.state, typeof o === 'function' ? o(this.state, this.props) : o);
@@ -602,6 +615,7 @@ Family favourite (comes up more often)
   window.mountDC = function (Cls, rootEl, tplEl) {
     root = rootEl; tpl = tplEl;
     comp = new Cls({});
+    window.__dcComp = comp;
     if (!comp.state) comp.state = {};
     render();
     if (comp.componentDidMount) comp.componentDidMount();
@@ -1500,6 +1514,205 @@ class Component extends DCLogic {
 }
 
 mountDC(Component, document.getElementById('app'), document.getElementById('app-template'));
+</script>
+<script>
+// Family live sync: keeps the planner's data in one Firestore document, families/{familyCode},
+// and merges changes from every phone in real time. The browser copy (localStorage) stays as an
+// offline cache. Only the fields that changed are written, so two people editing different
+// nights or dishes at the same time don't overwrite each other.
+(function () {
+  var MAPS = ['plans', 'pins', 'checked', 'nightThemes', 'brotherVeg', 'eatOut'];
+  var WHOLE = ['library', 'seed'];
+  var CODE_KEY = 'familyDinnerPlanner.familyCode';
+  var DEL = { __delete: true };
+  function clone(v) { return v === undefined ? null : JSON.parse(JSON.stringify(v)); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+  var fb = null, ref = null, unsub = null, last = null, timer = null, status = 'off', errorText = '';
+
+  function comp() { return window.__dcComp; }
+  function localData() {
+    var s = comp().state, o = {};
+    MAPS.forEach(function (f) { o[f] = clone(s[f] || {}); });
+    WHOLE.forEach(function (f) { o[f] = clone(s[f] === undefined ? null : s[f]); });
+    return o;
+  }
+  function normalise(d) {
+    var o = {};
+    MAPS.forEach(function (f) { o[f] = clone((d && d[f]) || {}); });
+    WHOLE.forEach(function (f) { o[f] = clone(d && d[f] !== undefined ? d[f] : null); });
+    return o;
+  }
+  // list of [path, value] needed to turn a into b
+  function diffs(a, b) {
+    var out = [];
+    WHOLE.forEach(function (f) { if (!same(a[f], b[f])) out.push([[f], b[f]]); });
+    MAPS.forEach(function (f) {
+      var A = a[f] || {}, B = b[f] || {}, keys = {};
+      Object.keys(A).forEach(function (k) { keys[k] = 1; });
+      Object.keys(B).forEach(function (k) { keys[k] = 1; });
+      Object.keys(keys).forEach(function (k) {
+        if (!(k in B)) out.push([[f, k], DEL]);
+        else if (!same(A[k], B[k])) out.push([[f, k], B[k]]);
+      });
+    });
+    return out;
+  }
+  function applyDiffs(base, list) {
+    list.forEach(function (d) {
+      var p = d[0], v = d[1];
+      if (p.length === 1) base[p[0]] = v;
+      else if (v === DEL) delete base[p[0]][p[1]];
+      else base[p[0]][p[1]] = v;
+    });
+    return base;
+  }
+
+  function push() {
+    timer = null;
+    if (!ref || !last) return;
+    var cur = localData();
+    var list = diffs(last, cur);
+    if (!list.length) return;
+    last = cur;
+    // Firestore allows up to 500 field changes per write; send in chunks
+    for (var i = 0; i < list.length; i += 400) {
+      var chunk = list.slice(i, i + 400), a = [ref];
+      chunk.forEach(function (d) {
+        a.push(d[0].length === 1 ? new fb.FieldPath(d[0][0]) : new fb.FieldPath(d[0][0], d[0][1]));
+        a.push(d[1] === DEL ? fb.deleteField() : d[1]);
+      });
+      fb.updateDoc.apply(null, a).catch(function (e) { setStatus('error', 'Could not save: ' + e.message); });
+    }
+  }
+  function schedulePush() {
+    if (!ref || !last) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(push, 400);
+  }
+
+  function applyRemote(data) {
+    var c = comp(), s = c.state;
+    var remote = normalise(data);
+    var pending = last ? diffs(last, localData()) : [];
+    var merged = applyDiffs(clone(remote), pending);
+    last = remote;
+    if (!Array.isArray(merged.library) || !merged.library.length) merged.library = clone(s.library);
+    var seed = merged.seed || s.seed || 1;
+    c._brother = merged.brotherVeg; c._eatOut = merged.eatOut;
+    var plans = c.fill(s.year, s.month, merged.plans, merged.pins, merged.library, seed, true, merged.nightThemes, 0);
+    plans = c.around(s.year, s.month, plans, merged.pins, merged.library, seed, merged.nightThemes);
+    plans = c.cover(plans, s.shopThu, merged.pins, merged.library, seed, merged.nightThemes, 0);
+    c.setState({ library: merged.library, plans: plans, pins: merged.pins, checked: merged.checked, nightThemes: merged.nightThemes, brotherVeg: merged.brotherVeg, eatOut: merged.eatOut, seed: seed });
+  }
+
+  function connect(code) {
+    code = (code || '').trim();
+    if (code.length < 12) { setStatus('off', 'Use a family code of at least 12 characters, with no slashes.'); return; }
+    if (code.indexOf('/') >= 0) { setStatus('off', 'The family code cannot contain a slash.'); return; }
+    setStatus('connecting');
+    fb.signInAnonymously(fb.auth).then(function () {
+      ref = fb.doc(fb.db, 'families', code);
+      return fb.getDoc(ref);
+    }).then(function (snap) {
+      if (!snap.exists()) { var cur = localData(); last = cur; return fb.setDoc(ref, cur); }
+      applyRemote(snap.data());
+    }).then(function () {
+      try { localStorage.setItem(CODE_KEY, code); } catch (e) {}
+      if (unsub) unsub();
+      unsub = fb.onSnapshot(ref, function (snap) {
+        if (snap.metadata && snap.metadata.hasPendingWrites) return;
+        if (snap.exists()) applyRemote(snap.data());
+        setStatus('live');
+      }, function (e) { setStatus('error', 'Live sync stopped: ' + e.message); });
+      setStatus('live');
+    }).catch(function (e) { ref = null; setStatus('error', 'Could not connect: ' + e.message); });
+  }
+  function disconnect() {
+    if (unsub) unsub();
+    unsub = null; ref = null; last = null;
+    try { localStorage.removeItem(CODE_KEY); } catch (e) {}
+    setStatus('off');
+  }
+
+  // ---- the sync bar above the app ----
+  var bar;
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
+  function setStatus(st, msg) { status = st; errorText = msg || ''; draw(); }
+  function draw() {
+    if (!bar) return;
+    bar.innerHTML = '';
+    var wrap = el('div', { class: 'sync-inner' });
+    if (!fb) {
+      wrap.appendChild(el('span', {}, 'Live sync is off. Add your Firebase settings to index.html to share one plan between phones.'));
+    } else if (status === 'live' || status === 'connecting') {
+      var code = ''; try { code = localStorage.getItem(CODE_KEY) || ''; } catch (e) {}
+      wrap.appendChild(el('span', { class: 'sync-dot' }));
+      wrap.appendChild(el('span', { 'aria-live': 'polite' }, status === 'live' ? 'Live sync on. Changes show on every phone using this family code.' : 'Connecting…'));
+      if (code) wrap.appendChild(el('span', { class: 'sync-code' }, 'Code: ' + code.slice(0, 3) + '•••'));
+      var off = el('button', { type: 'button' }, 'Disconnect');
+      off.addEventListener('click', disconnect);
+      wrap.appendChild(off);
+    } else {
+      var form = el('form', { class: 'sync-form' });
+      var lab = el('label', {}, 'Family code');
+      var inp = el('input', { type: 'text', autocomplete: 'off', placeholder: 'Same code on every phone', minlength: '12' });
+      lab.appendChild(inp);
+      var go = el('button', { type: 'submit' }, 'Turn on live sync');
+      form.appendChild(lab); form.appendChild(go);
+      form.addEventListener('submit', function (e) { e.preventDefault(); connect(inp.value); });
+      wrap.appendChild(form);
+    }
+    if (errorText) wrap.appendChild(el('span', { class: 'sync-err', role: 'status' }, errorText));
+    bar.appendChild(wrap);
+  }
+
+  window.__dcAfterUpdate = schedulePush;
+  window.startFamilySync = function (sdk) {
+    fb = sdk;
+    bar = document.getElementById('sync-bar');
+    var saved = ''; try { saved = localStorage.getItem(CODE_KEY) || ''; } catch (e) {}
+    draw();
+    if (fb && saved) connect(saved);
+  };
+})();
+
+</script>
+<script>
+// ===== PASTE YOUR FIREBASE SETTINGS HERE =====
+// Firebase console > Project settings > General > Your apps > SDK setup and configuration > Config.
+// Replace the whole object below with the one Firebase shows you. These settings are not secret:
+// the security rules in firestore.rules decide who can read and write.
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB6qt5R3_ljf70AFOmgHvLr5KtT2rIG0yU",
+  authDomain: "leow-family-dinner-plan.firebaseapp.com",
+  projectId: "leow-family-dinner-plan",
+  storageBucket: "leow-family-dinner-plan.firebasestorage.app",
+  messagingSenderId: "216441547722",
+  appId: "1:216441547722:web:e5352ea41939a2176dfd33"
+};
+</script>
+<script type="module">
+const cfg = window.FIREBASE_CONFIG || {};
+if (!cfg.apiKey || cfg.apiKey.indexOf('PASTE') === 0) {
+  window.startFamilySync(null);
+} else {
+  try {
+    const V = '10.14.1';
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const fs = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const au = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const app = initializeApp(cfg);
+    window.startFamilySync({
+      db: fs.getFirestore(app), auth: au.getAuth(app),
+      doc: fs.doc, getDoc: fs.getDoc, setDoc: fs.setDoc, updateDoc: fs.updateDoc, onSnapshot: fs.onSnapshot,
+      deleteField: fs.deleteField, FieldPath: fs.FieldPath, signInAnonymously: au.signInAnonymously
+    });
+  } catch (e) {
+    window.startFamilySync(null);
+    console.error('Firebase did not load', e);
+  }
+}
 </script>
 </body>
 </html>
