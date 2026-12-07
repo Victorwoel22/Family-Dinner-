@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Family Dinner Plan</title>
+<meta name="theme-color" content="#2b5c8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap">
+<style>
+body{margin:0;background:#f3f4f5}
+a{color:#111111}a:hover{color:#39393b}
+button,select,input,textarea{font-family:inherit}
+select,input{max-width:100%;min-width:0}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #1151ff;outline-offset:2px}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{background:#ffffff}.no-print{display:none !important}.print-bg{background:#ffffff !important;padding:0 !important;min-height:0 !important}.sheet{width:auto !important;max-width:none !important;padding:0 !important}.prow{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="app-template">
+<div style="min-height: 100vh; background: #f3f4f5; color: #111111; font-family: &quot;Helvetica Now Text&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.5">
+<template data-if="notPrint">
+<div style="max-width: 1280px; margin: 0 auto; padding: 20px clamp(12px, 4vw, 24px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(30px, 6vw, 48px)">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid #cacacb; padding-bottom: 18px">
+<span style="font-size: 16px; font-weight: 500">Family dinner planner</span>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-for="tabs" data-as="t">
+<button type="button" onClick="{{t.go}}" style="height: 44px; padding: 0 20px; border-radius: 30px; font-size: 15px; font-weight: 500; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.border}}">{{t.label}}</button>
+</template>
+</nav>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: &quot;Futura Condensed ExtraBold&quot;, &quot;Futura-CondensedExtraBold&quot;, Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 9vw, 96px); line-height: 0.9; text-transform: uppercase; letter-spacing: 0">Our Family <span style="color: #2e7d5b">Dinner Plan</span></h1>
+<div style="max-width: 760px; font-size: 14px; color: #39393b">
+<span style="font-weight: 500; color: #111111">How dishes are picked</span>
+<ul style="margin: 4px 0 0; padding-left: 20px; line-height: 1.6">
+<li>Weeks run Monday to Sunday.</li>
+<li>Friday is always a simple meal.</li>
+<li>A protein or simple meal doesn't come back within 2 weeks.</li>
+<li>Up to half of the vegetables and sides can repeat within 2 weeks.</li>
+<li>Family favourites can always repeat.</li>
+<li>Each night mixes cooking styles.</li>
+<li>Each night always has a dish with gravy or a steamed dish.</li>
+<li>At most one deep-fried dish a night, and deep-fried on only one night a week.</li>
+<li>Tick Eat out under a night and its menu moves to the next night. Fridays always stay simple meal nights.</li>
+</ul>
+</div>
+<div aria-label="Colour key" style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 16px; border-radius: 30px; background: #d3e3f6; color: #111111; font-size: 14px; font-weight: 500">Protein</span>
+<span style="padding: 6px 16px; border-radius: 30px; background: #d3ecd8; color: #111111; font-size: 14px; font-weight: 500">Vegetable</span>
+<span style="padding: 6px 16px; border-radius: 30px; background: #f1ecdf; color: #111111; font-size: 14px; font-weight: 500">Soup or side</span>
+<span style="padding: 6px 16px; border-radius: 30px; background: #e4e1f4; color: #111111; font-size: 14px; font-weight: 500">Simple meal</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px; flex: 1 1 300px; max-width: 420px">
+<button type="button" onClick="{{prevMonth}}" aria-label="Previous month" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<h2 style="margin: 0; font-size: clamp(22px, 5.5vw, 32px); line-height: 1.2; font-weight: 500; min-width: 0; text-align: center; flex: 1 1 auto">{{monthLabel}}</h2>
+<button type="button" onClick="{{nextMonth}}" aria-label="Next month" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span style="font-size: 14px; font-weight: 500; color: #4b4b4d">Fridays are simple meals. Pinned dishes stay put.</span>
+<button type="button" onClick="{{printPlanBtn}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 16px; font-weight: 500; text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8"></rect><path d="M7 14h10v7H7z"></path></svg>Print</button>
+<a href="{{waPlan}}" target="_blank" rel="noopener" aria-label="Share this week on WhatsApp" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 16px; font-weight: 500; text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"></path></svg>WhatsApp</a>
+<button type="button" onClick="{{replan}}" style="height: 48px; padding: 0 24px; border-radius: 30px; border: none; background: #2e7d5b; color: #ffffff; font-size: 16px; font-weight: 500">Re-plan month</button>
+</div>
+</div>
+<span style="font-size: 12px; font-weight: 500; color: #4b4b4d">WhatsApp sends the app link plus the week of {{waFrom}} (Monday to Sunday). Print gives the whole month on A4.</span>
+<template data-if="hasNotice">
+<p role="status" style="margin: 0; font-size: 14px; font-weight: 500; color: #007d48">{{notice}}</p>
+</template>
+</section>
+
+<template data-if="isPlan">
+<section aria-label="Month plan" style="display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<div id="night-panel" style="scroll-margin-top: 12px; flex: 2 1 520px; min-width: 0; background: #eef5f3; padding: clamp(16px, 4vw, 24px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 500; color: #707072">Selected night</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500">{{day.title}}</h3>
+<span style="font-size: 14px; font-weight: 500; color: {{day.statusColor}}">{{day.status}}</span>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 500; cursor: pointer; align-self: flex-start">
+<input type="checkbox" checked="{{day.eatOut}}" onChange="{{day.toggleEatOut}}" style="width: 22px; height: 22px; margin: 0; accent-color: #2b5c8a">
+Eat out tonight
+</label>
+<template data-if="day.isEatOut">
+<div style="background: #ffffff; padding: 18px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 500">No cooking tonight</span>
+<span style="font-size: 14px; color: #39393b">This night's menu moved to the next night, and the rest of the plan moved along by one night (Fridays stay simple meal nights). Untick to move everything back.</span>
+</div>
+</template>
+<template data-if="day.cooking">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; max-width: 320px">Theme for this night
+<select value="{{day.theme}}" onChange="{{day.setTheme}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 8px">
+<option value="">Any cuisine</option>
+<template data-for="themeOptions" data-as="o">
+<option value="{{o}}">{{o}}</option>
+</template>
+</select>
+</label>
+<template data-if="day.canToggle">
+<button type="button" onClick="{{day.toggleMeal}}" style="align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #5b4f9a; background: #ffffff; color: #5b4f9a; font-size: 14px; font-weight: 500">{{day.toggleLabel}}</button>
+</template>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px">
+<template data-for="day.slots" data-as="s">
+<div style="background: {{s.bg}}; color: {{s.fg}}; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+<span style="font-size: 12px; font-weight: 500">{{s.catLine}}</span>
+<span style="font-size: 18px; line-height: 1.3; font-weight: 500">{{s.name}}</span>
+<span style="font-size: 14px; color: #39393b">{{s.ing}}</span>
+<template data-if="s.pinned">
+<span style="font-size: 12px; font-weight: 500">Pinned to this night</span>
+</template>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{s.swap}}" style="height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Swap</button>
+<template data-if="s.pinned">
+<button type="button" onClick="{{s.unpin}}" style="height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Unpin</button>
+</template>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: {{s.fg}}">Or choose
+<select value="" onChange="{{s.choose}}" style="height: 44px; border: none; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 8px">
+<option value="">Pick a dish</option>
+<template data-for="s.options" data-as="o">
+<option value="{{o.id}}">{{o.name}}</option>
+</template>
+</select>
+</label>
+</div>
+</template>
+</div>
+<div style="background: #ffffff; border: 1px dashed #707072; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 500">4th dish (optional, left blank by the planner)</span>
+<span style="font-size: 18px; line-height: 1.3; font-weight: 500; min-height: 24px">{{day.extra.name}}</span>
+<span style="font-size: 14px; color: #39393b">{{day.extra.ing}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; flex: 1 1 220px; max-width: 360px; min-width: 0">Choose a dish
+<select value="" onChange="{{day.extra.choose}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 8px">
+<option value="">Pick a dish</option>
+<template data-for="allDishes" data-as="o">
+<option value="{{o.id}}">{{o.label}}</option>
+</template>
+</select>
+</label>
+<template data-if="day.extra.has">
+<button type="button" onClick="{{day.extra.clear}}" style="height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Clear</button>
+</template>
+</div>
+</div>
+</template>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; background: #2b5c8a; color: #ffffff; padding: clamp(16px, 4vw, 24px); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500">Feel like something?</h3>
+<span style="font-size: 14px; color: #ffffff">Put any dish on any night. It replaces that night's dish of the same kind and stays there when you re-plan.</span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; color: #ffffff">Dish
+<select value="{{craveDish}}" onChange="{{setCraveDish}}" style="height: 44px; border: none; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 8px">
+<option value="">Pick a dish</option>
+<template data-for="allDishes" data-as="o">
+<option value="{{o.id}}">{{o.label}}</option>
+</template>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; color: #ffffff">Night
+<select value="{{craveDate}}" onChange="{{setCraveDate}}" style="height: 44px; border: none; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 8px">
+<template data-for="dateOptions" data-as="o">
+<option value="{{o.key}}">{{o.label}}</option>
+</template>
+</select>
+</label>
+<button type="button" onClick="{{addCrave}}" style="height: 48px; padding: 0 24px; border-radius: 30px; border: none; background: #ffffff; color: #111111; font-size: 16px; font-weight: 500; align-self: flex-start">Add to menu</button>
+</div>
+</div>
+
+<template data-for="weeks" data-as="w">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #cacacb; padding-bottom: 8px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500">{{w.label}} <span style="font-size: 14px; font-weight: 500; color: #707072">{{w.range}}</span></h3>
+<button type="button" onClick="{{w.shop}}" style="height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Shopping list</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 46%), 1fr)); gap: 8px">
+<template data-for="w.days" data-as="d">
+<div style="display: flex; flex-direction: column; gap: 4px; opacity: {{d.opacity}}">
+<button type="button" onClick="{{d.select}}" disabled="{{d.disabled}}" aria-pressed="{{d.selected}}" style="flex-grow: 1; text-align: left; border: none; border-radius: 0; min-height: 240px; padding: 6px; display: flex; flex-direction: column; gap: 6px; background: {{d.bg}}; color: {{d.fg}}; font-size: 14px; line-height: 1.35">
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; padding: 4px 4px 2px; font-size: 14px; font-weight: 500"><span>{{d.label}}</span><span style="color: {{d.sub}}; text-align: right">{{d.tag}}</span></span>
+<template data-for="d.dishes" data-as="x">
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; flex-grow: 1; background: {{x.bg}}; color: {{x.fg}}">
+<span style="font-size: 12px; font-weight: 500">{{x.catLine}}{{x.pinText}}</span>
+<span style="font-weight: 500">{{x.name}}</span>
+<span style="font-size: 12px; line-height: 1.4; color: #39393b">{{x.ing}}</span>
+</span>
+</template>
+</button>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; background: {{d.eoBg}}; color: {{d.eoFg}}; font-size: 14px; font-weight: 500; cursor: pointer">
+<input type="checkbox" checked="{{d.eatOut}}" onChange="{{d.toggleEatOut}}" disabled="{{d.disabled}}" aria-label="{{d.eoLabel}}" style="width: 20px; height: 20px; margin: 0; accent-color: #2b5c8a">
+Eat out
+</label>
+</div>
+</template>
+</div>
+</div>
+</template>
+</section>
+</template>
+
+<template data-if="isShop">
+<section aria-label="Shopping list" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; font-weight: 500">Shop every Thursday</span>
+<span style="font-size: 14px; color: #4b4b4d">Pick the Thursday you shop. The list shows what you need for the following week's menu, Monday to Sunday.</span>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{prevThu}}" aria-label="Previous Thursday" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Shopping day (Thursday)
+<input type="date" value="{{shopDate}}" onChange="{{setShopDate}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; color: #111111; font-size: 16px; padding: 0 10px; box-sizing: border-box">
+</label>
+<button type="button" onClick="{{nextThu}}" aria-label="Next Thursday" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+<span style="font-size: 14px; color: #4b4b4d; align-self: center">{{shopHint}}</span>
+</div>
+<form onSubmit="{{brother.add}}" aria-label="Veggies from Brother" style="background: #d3ecd8; padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500">Veggies from Brother</h3>
+<span style="font-size: 14px; color: #39393b">For the week of <strong style="font-weight: 500; color: #111111">{{brother.range}}</strong>. These become that week's vegetable dishes and come off that week's shopping list.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; flex: 1 1 240px; max-width: 420px">Add a veggie
+<input type="text" value="{{brother.draft}}" onChange="{{brother.setDraft}}" placeholder="e.g. Kai lan" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 12px; font-size: 16px; color: #111111; box-sizing: border-box">
+</label>
+<button type="submit" style="height: 44px; padding: 0 22px; border-radius: 30px; border: none; background: #2e7d5b; color: #ffffff; font-size: 15px; font-weight: 500">Add</button>
+</div>
+<template data-if="brother.has">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-for="brother.items" data-as="b">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px 0 16px; border-radius: 30px; background: #2e7d5b; color: #ffffff; font-size: 15px; font-weight: 500; box-sizing: border-box">{{b.name}}
+<button type="button" onClick="{{b.remove}}" aria-label="{{b.removeLabel}}" style="width: 36px; height: 36px; border-radius: 30px; border: none; background: transparent; color: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</span>
+</template>
+</div>
+</template>
+<template data-if="brother.none">
+<span style="font-size: 14px; color: #39393b">Nothing from Brother for this week yet.</span>
+</template>
+<template data-if="brother.has">
+<div style="background: #ffffff; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h4 style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 500">Brother's veggies this week</h4>
+<span style="font-size: 14px; font-weight: 500; color: #2e7d5b">{{brother.countText}}</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(min(120px, 100%), 1fr) minmax(0, 2fr) minmax(0, 2fr); font-size: 12px; font-weight: 500; color: #4b4b4d; border-bottom: 1px solid #111111; padding-bottom: 6px; gap: 12px">
+<span>Veggie</span><span>Served on</span><span>Dish</span>
+</div>
+<template data-for="brother.summary" data-as="r">
+<div style="display: grid; grid-template-columns: minmax(min(120px, 100%), 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: 12px; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #cacacb">
+<span style="font-weight: 500">{{r.name}}</span>
+<span>{{r.nights}}</span>
+<span style="color: #39393b">{{r.dishes}}</span>
+</div>
+</template>
+</div>
+</template>
+<template data-if="brother.hasSuggest">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 500; color: #39393b">Quick add</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-for="brother.suggest" data-as="g">
+<button type="button" onClick="{{g.add}}" style="height: 44px; padding: 0 14px; border-radius: 30px; border: 1px solid #2e7d5b; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">{{g.name}}</button>
+</template>
+</div>
+</div>
+</template>
+</form>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; border-bottom: 1px solid #cacacb; padding-bottom: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; font-weight: 500">{{shop.title}}</h3>
+<span style="font-size: 16px; font-weight: 500">{{shop.range}}</span>
+<span style="font-size: 14px; font-weight: 500; color: #707072">{{shop.summary}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{copyList}}" style="height: 44px; padding: 0 20px; border-radius: 30px; border: none; background: #2b5c8a; color: #ffffff; font-size: 15px; font-weight: 500">Copy list</button>
+<button type="button" onClick="{{printShopBtn}}" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 15px; font-weight: 500; text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8"></rect><path d="M7 14h10v7H7z"></path></svg>Print list</button>
+<a href="{{waShop}}" target="_blank" rel="noopener" aria-label="Share shopping list on WhatsApp" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 30px; border: none; background: #2e7d5b; color: #ffffff; font-size: 15px; font-weight: 500; text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.5 19z"></path></svg>WhatsApp</a>
+<button type="button" onClick="{{clearTicks}}" style="height: 44px; padding: 0 20px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 15px; font-weight: 500">Clear ticks</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); column-gap: 30px">
+<template data-for="shop.items" data-as="i">
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #cacacb; cursor: pointer">
+<input type="checkbox" checked="{{i.checked}}" onChange="{{i.toggle}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #2e7d5b; flex-shrink: 0">
+<span style="display: flex; flex-direction: column; gap: 2px; opacity: {{i.opacity}}">
+<span style="font-size: 16px; font-weight: 500; text-decoration: {{i.deco}}">{{i.name}}</span>
+<span style="font-size: 14px; color: #707072">{{i.meta}}</span>
+</span>
+</label>
+</template>
+</div>
+<template data-if="shop.empty">
+<p style="margin: 0; font-size: 16px; color: #707072">Nothing planned for this week yet.</p>
+</template>
+</section>
+</template>
+
+<template data-if="isMenu">
+<section aria-label="Our menu" style="display: flex; flex-direction: column; gap: 48px">
+<form onSubmit="{{saveDish}}" style="background: #eef5f3; padding: clamp(16px, 4vw, 24px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500">{{formTitle}}</h3>
+<span style="font-size: 14px; color: #707072">List the main ingredients you buy, one per box. They feed the shopping list.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Dish name
+<input type="text" value="{{form.name}}" onChange="{{onName}}" placeholder="e.g. Hainanese chicken" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 12px; font-size: 16px; box-sizing: border-box">
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Kind of dish
+<select value="{{form.cat}}" onChange="{{onCat}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 8px; font-size: 16px">
+<template data-for="catOptions" data-as="o">
+<option value="{{o.id}}">{{o.label}}</option>
+</template>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Theme
+<select value="{{form.theme}}" onChange="{{onTheme}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 8px; font-size: 16px">
+<template data-for="themeOptions" data-as="o">
+<option value="{{o}}">{{o}}</option>
+</template>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Cooking style
+<select value="{{form.style}}" onChange="{{onStyle}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 8px; font-size: 16px">
+<template data-for="styleOptions" data-as="o">
+<option value="{{o.value}}">{{o.label}}</option>
+</template>
+</select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">Main protein
+<select value="{{form.ptype}}" onChange="{{onPtype}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 8px; font-size: 16px">
+<template data-for="ptypeOptions" data-as="o">
+<option value="{{o}}">{{o}}</option>
+</template>
+</select>
+</label>
+</div>
+<fieldset style="border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 500; padding: 0; margin-bottom: 8px">Ingredients</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px">
+<template data-for="ingFields" data-as="f">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4b4b4d">{{f.label}}
+<input type="text" value="{{f.value}}" onChange="{{f.change}}" placeholder="{{f.ph}}" style="height: 44px; border: 1px solid #707072; border-radius: 0; background: #ffffff; padding: 0 12px; font-size: 16px; color: #111111; box-sizing: border-box">
+</label>
+</template>
+</div>
+<button type="button" onClick="{{addIngField}}" style="align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Add another ingredient</button>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer">
+<input type="checkbox" checked="{{form.gravy}}" onChange="{{onGravy}}" style="width: 20px; height: 20px; margin: 0; accent-color: #2e7d5b">
+Gravy: {{gravyText}}
+</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; cursor: pointer">
+<input type="checkbox" checked="{{form.fav}}" onChange="{{onFav}}" style="width: 20px; height: 20px; margin: 0; accent-color: #2e7d5b">
+Family favourite (comes up more often)
+</label>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="submit" style="height: 48px; padding: 0 24px; border-radius: 30px; border: none; background: #2e7d5b; color: #ffffff; font-size: 16px; font-weight: 500">{{saveLabel}}</button>
+<template data-if="editing">
+<button type="button" onClick="{{cancelEdit}}" style="height: 48px; padding: 0 24px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 16px; font-weight: 500">Cancel</button>
+</template>
+</div>
+</div>
+</form>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 500">Show theme</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-for="menuFilters" data-as="f">
+<button type="button" onClick="{{f.pick}}" style="height: 44px; padding: 0 18px; border-radius: 30px; font-size: 14px; font-weight: 500; background: {{f.bg}}; color: {{f.fg}}; border: 1px solid {{f.border}}">{{f.label}}</button>
+</template>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 30px">
+<template data-for="menuCols" data-as="c">
+<div style="display: flex; flex-direction: column">
+<h3 style="margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-weight: 500; padding: 14px 18px; background: {{c.bg}}; color: {{c.fg}}">{{c.title}} <span style="font-size: 14px; font-weight: 500">{{c.count}}</span></h3>
+<template data-for="c.dishes" data-as="d">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 0; border-bottom: 1px solid #cacacb">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 500">{{d.name}}</span>
+<span style="font-size: 12px; font-weight: 500; color: #707072">{{d.meta}}</span>
+<template data-if="d.hasIng">
+<ul aria-label="Ingredients" style="margin: 4px 0 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.6; color: #39393b">
+<template data-for="d.ingList" data-as="g">
+<li>{{g}}</li>
+</template>
+</ul>
+</template>
+<template data-if="d.noIng">
+<span style="font-size: 14px; color: #707072">No ingredients listed</span>
+</template>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{d.toggleFav}}" aria-pressed="{{d.fav}}" style="height: 44px; padding: 0 16px; border-radius: 30px; font-size: 14px; font-weight: 500; background: {{d.favBg}}; color: {{d.favFg}}; border: 1px solid {{d.favBorder}}">{{d.favLabel}}</button>
+<button type="button" onClick="{{d.edit}}" style="height: 44px; padding: 0 16px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Edit</button>
+<button type="button" onClick="{{d.remove}}" style="height: 44px; padding: 0 16px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 14px; font-weight: 500">Remove</button>
+</div>
+</div>
+</template>
+</div>
+</template>
+</div>
+</section>
+</template>
+
+<footer style="border-top: 1px solid #cacacb; padding-top: 18px; font-size: 14px; color: #707072">Plans, ticks and your menu are saved in this browser. The starter dishes are examples: edit or remove them under Our menu.</footer>
+</div>
+</template>
+<template data-if="isPrint">
+<div class="print-bg" style="background: #eef5f3; padding: clamp(8px, 3vw, 24px); min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; max-width: 794px">
+<button type="button" onClick="{{closePrint}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 30px; border: 1px solid #cacacb; background: #ffffff; color: #111111; font-size: 16px; font-weight: 500; text-decoration: none; box-sizing: border-box">Back to the app</button>
+<button type="button" onClick="{{doPrint}}" style="display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 30px; border: none; background: #2e7d5b; color: #ffffff; font-size: 16px; font-weight: 500; text-decoration: none; box-sizing: border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8"></rect><path d="M7 14h10v7H7z"></path></svg>Print</button>
+<span style="font-size: 14px; color: #4b4b4d; flex-basis: 100%; text-align: center">A4 portrait. If no print window opens, press Ctrl+P (Cmd+P on Mac), or use Share, then Export, then PDF.</span>
+</div>
+<div class="sheet" style="width: 794px; max-width: 100%; background: #ffffff; padding: clamp(16px, 6vw, 48px); box-sizing: border-box; color: #111111">
+<template data-if="printPlan">
+<h1 style="margin: 0; font-family: &quot;Futura Condensed ExtraBold&quot;, &quot;Futura-CondensedExtraBold&quot;, Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Our Family Dinner Plan</h1>
+<p style="margin: 6px 0 16px; font-size: 18px; font-weight: 500">{{monthLabel}}</p>
+<div style="display: grid; grid-template-columns: 80px repeat(4, minmax(0, 1fr)); font-size: 13px; font-weight: 500; border-top: 1px solid #111111">
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">Night</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072; background: #d3e3f6">Protein or simple meal</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072; background: #d3ecd8">Vegetable</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072; background: #f1ecdf">Soup or side</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">4th dish</div>
+</div>
+<template data-for="printRows" data-as="r">
+<div class="prow" style="display: grid; grid-template-columns: 80px repeat(4, minmax(0, 1fr)); font-size: 14px; line-height: 1.3; background: {{r.bg}}">
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072; display: flex; flex-direction: column"><span style="font-weight: 500">{{r.date}}</span><span style="font-size: 12px; color: #4b4b4d">{{r.tag}}</span></div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">{{r.a}}</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">{{r.b}}</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">{{r.c}}</div>
+<div style="padding: 6px 8px; border-bottom: 1px solid #707072">{{r.d}}</div>
+</div>
+</template>
+</template>
+<template data-if="printShop">
+<h1 style="margin: 0; font-family: &quot;Futura Condensed ExtraBold&quot;, &quot;Futura-CondensedExtraBold&quot;, Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Shopping list</h1>
+<p style="margin: 6px 0 2px; font-size: 18px; font-weight: 500">{{shop.title}}</p>
+<p style="margin: 0 0 16px; font-size: 14px; color: #4b4b4d">{{shop.range}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px">
+<template data-for="shop.items" data-as="i">
+<div class="prow" style="display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid #cacacb">
+<span aria-hidden="true" style="width: 14px; height: 14px; border: 1.5px solid #111111; flex-shrink: 0; margin-top: 2px; background: {{i.boxFill}}"></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500; text-decoration: {{i.deco}}">{{i.name}}</span><span style="font-size: 12px; color: #4b4b4d">{{i.meta}}</span></span>
+</div>
+</template>
+</div>
+</template>
+</div>
+</div>
+</template>
+</div>
+</template>
+<script>
+// Tiny renderer for the planner's templates: {{ holes }}, data-if / data-for templates,
+// on* handlers and value/checked/disabled props. Rebuilds a virtual tree and patches the DOM.
+(function () {
+  function lookup(scope, path) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    if (/^'.*'$|^".*"$/.test(path)) return path.slice(1, -1);
+    var parts = path.split('.');
+    var v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v === null || v === undefined) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+  var WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+  var HOLES = /\{\{([^}]+)\}\}/g;
+  function interp(str, scope) {
+    return str.replace(HOLES, function (_, p) { var v = lookup(scope, p); return v === undefined || v === null ? '' : String(v); });
+  }
+  var PROPS = { value: 1, checked: 1, disabled: 1, selected: 1 };
+
+  // Build a light description of the new tree
+  function build(nodes, scope, out) {
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.nodeType === 3) {
+        out.push({ text: n.nodeValue.indexOf('{{') >= 0 ? interp(n.nodeValue, scope) : n.nodeValue });
+      } else if (n.nodeType === 1) {
+        if (n.tagName === 'TEMPLATE' && n.hasAttribute('data-if')) {
+          if (lookup(scope, n.getAttribute('data-if'))) build(n.content.childNodes, scope, out);
+        } else if (n.tagName === 'TEMPLATE' && n.hasAttribute('data-for')) {
+          var list = lookup(scope, n.getAttribute('data-for')) || [];
+          var as = n.getAttribute('data-as') || 'item';
+          for (var j = 0; j < list.length; j++) {
+            var s2 = Object.create(scope);
+            s2[as] = list[j]; s2.$index = j;
+            build(n.content.childNodes, s2, out);
+          }
+        } else {
+          var d = { tag: n.tagName, ns: n.namespaceURI, attrs: {}, props: {}, on: {}, kids: [] };
+          for (var a = 0; a < n.attributes.length; a++) {
+            var at = n.attributes[a], name = at.name, val = at.value;
+            var m = WHOLE.exec(val);
+            if (/^on[A-Z]/.test(name) || /^on[a-z]+$/.test(name) && m) {
+              var ev = name.slice(2).toLowerCase();
+              if (ev === 'change' && (n.tagName === 'TEXTAREA' || (n.tagName === 'INPUT' && /^(text|search|email|tel|url|)$/i.test(n.getAttribute('type') || '')))) ev = 'input';
+              d.on[ev] = m ? lookup(scope, m[1]) : null;
+            } else if (PROPS[name] && (m || name === 'value')) {
+              d.props[name] = m ? lookup(scope, m[1]) : val;
+              if (name === 'value') d.attrs.value = d.props.value == null ? '' : String(d.props.value);
+            } else if (m) {
+              var v = lookup(scope, m[1]);
+              if (v !== false && v !== null && v !== undefined) d.attrs[name] = String(v);
+            } else if (val.indexOf('{{') >= 0) {
+              d.attrs[name] = interp(val, scope);
+            } else {
+              d.attrs[name] = val;
+            }
+          }
+          build(n.childNodes, scope, d.kids);
+          out.push(d);
+        }
+      }
+    }
+    return out;
+  }
+
+  function create(d) {
+    if (d.text !== undefined) return document.createTextNode(d.text);
+    var el = d.ns && d.ns !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(d.ns, d.tag.toLowerCase()) : document.createElement(d.tag);
+    update(el, d, true);
+    return el;
+  }
+  function update(el, d, fresh) {
+    var old = el.__attrs || {};
+    for (var k in old) if (!(k in d.attrs)) el.removeAttribute(k);
+    for (var k2 in d.attrs) if (fresh || old[k2] !== d.attrs[k2]) el.setAttribute(k2, d.attrs[k2]);
+    el.__attrs = d.attrs;
+    el.__h = d.on;
+    el.__l = el.__l || {};
+    for (var ev in d.on) {
+      if (!el.__l[ev]) {
+        el.__l[ev] = true;
+        (function (type) { el.addEventListener(type, function (e) { var f = el.__h && el.__h[type]; if (typeof f === 'function') f(e); }); })(ev);
+      }
+    }
+    patchKids(el, d.kids);
+    for (var p in d.props) {
+      var v = d.props[p];
+      if (p === 'value') { var sv = v == null ? '' : String(v); if (el.value !== sv) el.value = sv; }
+      else { if (el[p] !== !!v) el[p] = !!v; }
+    }
+  }
+  function same(node, d) {
+    if (d.text !== undefined) return node.nodeType === 3;
+    return node.nodeType === 1 && node.tagName === d.tag && node.namespaceURI === (d.ns || node.namespaceURI);
+  }
+  function patchKids(parent, kids) {
+    var nodes = parent.childNodes;
+    for (var i = 0; i < kids.length; i++) {
+      var d = kids[i], node = nodes[i];
+      if (!node) parent.appendChild(create(d));
+      else if (!same(node, d)) parent.replaceChild(create(d), node);
+      else if (d.text !== undefined) { if (node.nodeValue !== d.text) node.nodeValue = d.text; }
+      else update(node, d, false);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  var pending = false, comp = null, root = null, tpl = null;
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    patchKids(root, build(tpl.content.childNodes, vals, []));
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    Promise.resolve().then(function () { render(); if (comp.componentDidUpdate) comp.componentDidUpdate(); });
+  }
+  window.DCLogic.prototype.setState = function (o) {
+    Object.assign(this.state, typeof o === 'function' ? o(this.state, this.props) : o);
+    if (comp === this) schedule();
+  };
+  window.DCLogic.prototype.forceUpdate = function () { if (comp === this) schedule(); };
+  window.mountDC = function (Cls, rootEl, tplEl) {
+    root = rootEl; tpl = tplEl;
+    comp = new Cls({});
+    if (!comp.state) comp.state = {};
+    render();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const now = new Date();
+    this.CATS = [
+      { id: 'protein', label: 'Protein' },
+      { id: 'veg', label: 'Vegetable' },
+      { id: 'soup', label: 'Soup or side' }
+    ];
+    this.KINDS = this.CATS.concat([{ id: 'meal', label: 'Simple meal (one dish)' }]);
+    this.LABEL = { protein: 'Protein', veg: 'Vegetable', soup: 'Soup or side', meal: 'Simple meal' };
+    this.THEMES = ['Chinese', 'Local', 'Western', 'Japanese', 'Korean', 'Indian', 'Party Food', 'Simple Meal'];
+    this.STYLES = ['Stir Fried', 'Deep Fried', 'Pan Fried', 'Baked/Air Fried', 'Steamed', 'Other'];
+    this.STYLEMAP = {"p1":["Steamed",true],"p2":["Deep Fried",true],"p3":["Other",true],"p4":["Stir Fried",true],"p5":["Steamed",false],"p6":["Stir Fried",false],"p7":["Stir Fried",true],"p8":["Pan Fried",true],"p9":["Other",true],"p10":["Deep Fried",true],"p11":["Stir Fried",true],"p12":["Other",true],"p13":["Other",true],"w1":["Baked/Air Fried",false],"w2":["Pan Fried",true],"w3":["Other",true],"j1":["Deep Fried",true],"f1":["Baked/Air Fried",false],"f2":["Baked/Air Fried",true],"f3":["Baked/Air Fried",false],"v1":["Stir Fried",true],"v2":["Stir Fried",false],"v3":["Stir Fried",false],"v4":["Other",true],"v5":["Stir Fried",false],"v6":["Stir Fried",true],"v7":["Stir Fried",false],"v8":["Stir Fried",true],"v9":["Other",true],"wv1":["Other",false],"wv2":["Baked/Air Fried",false],"jv1":["Other",false],"fv1":["Other",false],"fv2":["Other",false],"s1":["Other",false],"s2":["Other",false],"s3":["Other",false],"s4":["Other",false],"s5":["Other",false],"s6":["Other",false],"s7":["Other",false],"ws1":["Other",false],"ws2":["Other",false],"ws3":["Other",false],"js1":["Other",false],"fs1":["Baked/Air Fried",false],"fs2":["Baked/Air Fried",false],"sm1":["Pan Fried",false],"sm2":["Steamed",false],"sm3":["Pan Fried",false],"sm4":["Other",true],"sm5":["Stir Fried",false],"sm6":["Other",false],"sm7":["Steamed",false],"m1":["Stir Fried",false],"m2":["Other",false],"m3":["Stir Fried",false],"m4":["Other",false],"m5":["Other",true],"m6":["Stir Fried",false]};
+    this.APP_URL = (typeof location !== 'undefined' && /^https?:/.test(location.href)) ? location.origin + location.pathname : 'https://claude.ai/artifact/HWRfhr9JurRA6tDoZEUt3X';
+    this.PTYPES = ['Chicken', 'Pork', 'Beef', 'Fish', 'Seafood', 'Egg', 'Tofu', 'Lamb', 'None'];
+    this.STORE = 'familyDinnerPlanner.v2';
+    this.OLDSTORE = 'familyDinnerPlanner.v1';
+    this.COL = { protein: { bg: '#d3e3f6', fg: '#111111', deep: '#2b5c8a' }, veg: { bg: '#d3ecd8', fg: '#111111', deep: '#2e7d5b' }, soup: { bg: '#f1ecdf', fg: '#111111', deep: '#7a6232' }, meal: { bg: '#e4e1f4', fg: '#111111', deep: '#5b4f9a' } };
+    this.MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    this.MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    this.DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    this.DOWL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const library = this.sample();
+    const y = now.getFullYear(), m = now.getMonth();
+    let plans = this.fill(y, m, {}, {}, library, 1, true, {}, 0);
+    plans = this.around(y, m, plans, {}, library, 1, {});
+    const thu0 = this.shift(this.k(now), (4 - now.getDay() + 7) % 7);
+    plans = this.cover(plans, thu0, {}, library, 1, {}, 0);
+    this.state = {
+      tab: 'plan', year: y, month: m, library: library, plans: plans, pins: {}, seed: 1,
+      selected: this.k(now), craveDish: '', craveDate: '', shopThu: thu0, checked: {},
+      form: this.blankForm(), notice: '', nightThemes: {}, menuTheme: '', mealsPerWeek: 0, brotherVeg: {}, brotherDraft: '', printMode: '', eatOut: {}
+    };
+    this._brother = {};
+    this._eatOut = {};
+  }
+
+  sample() {
+    const d = (id, name, cat, ptype, theme, fav, ing) => ({ id: id, name: name, cat: cat, ptype: ptype, theme: theme, fav: fav, ing: ing });
+    return [
+      d('p1', 'Steamed fish with ginger and soy', 'protein', 'Fish', 'Chinese', true, ['Seabass fillet', 'Ginger', 'Spring onion', 'Light soy sauce']),
+      d('p2', 'Sweet and sour pork', 'protein', 'Pork', 'Chinese', false, ['Pork shoulder', 'Capsicum', 'Pineapple', 'Onion', 'Tomato ketchup']),
+      d('p3', 'Soy sauce chicken', 'protein', 'Chicken', 'Chinese', true, ['Chicken thighs', 'Dark soy sauce', 'Light soy sauce', 'Garlic', 'Star anise']),
+      d('p4', 'Black pepper beef', 'protein', 'Beef', 'Local', false, ['Beef sirloin', 'Onion', 'Capsicum', 'Black pepper sauce']),
+      d('p5', 'Steamed egg with minced pork', 'protein', 'Egg', 'Chinese', false, ['Eggs', 'Minced pork', 'Spring onion']),
+      d('p6', 'Garlic butter prawns', 'protein', 'Seafood', 'Local', true, ['Prawns', 'Garlic', 'Butter', 'Chilli padi']),
+      d('p7', 'Sambal sotong', 'protein', 'Seafood', 'Local', false, ['Squid', 'Sambal', 'Onion']),
+      d('p8', 'Teriyaki salmon', 'protein', 'Fish', 'Japanese', false, ['Salmon fillet', 'Teriyaki sauce', 'Sesame seeds']),
+      d('p9', 'Braised tofu with minced pork', 'protein', 'Tofu', 'Chinese', false, ['Egg tofu', 'Minced pork', 'Oyster sauce', 'Garlic']),
+      d('p10', 'Lemon chicken', 'protein', 'Chicken', 'Local', false, ['Chicken breast', 'Lemon', 'Cornflour', 'Eggs']),
+      d('p11', 'Tomato egg stir-fry', 'protein', 'Egg', 'Chinese', true, ['Eggs', 'Tomatoes', 'Spring onion']),
+      d('p12', 'Chicken curry with potatoes', 'protein', 'Chicken', 'Local', false, ['Chicken drumsticks', 'Potatoes', 'Curry paste', 'Coconut milk']),
+      d('p13', 'Braised pork belly with eggs', 'protein', 'Pork', 'Chinese', false, ['Pork belly', 'Eggs', 'Dark soy sauce', 'Garlic']),
+      d('w1', 'Herb roast chicken', 'protein', 'Chicken', 'Western', false, ['Whole chicken', 'Rosemary', 'Thyme', 'Garlic', 'Lemon', 'Olive oil']),
+      d('w2', 'Pan-seared salmon with lemon butter', 'protein', 'Fish', 'Western', false, ['Salmon fillet', 'Butter', 'Lemon', 'Dill']),
+      d('w3', 'Spaghetti bolognese', 'protein', 'Beef', 'Western', false, ['Minced beef', 'Spaghetti', 'Canned tomatoes', 'Onion', 'Garlic', 'Parmesan']),
+      d('j1', 'Chicken katsu', 'protein', 'Chicken', 'Japanese', false, ['Chicken breast', 'Panko breadcrumbs', 'Eggs', 'Plain flour', 'Tonkatsu sauce']),
+      d('f1', 'Honey soy chicken wings', 'protein', 'Chicken', 'Party Food', false, ['Chicken wings', 'Honey', 'Light soy sauce', 'Garlic']),
+      d('f2', 'Chicken satay skewers', 'protein', 'Chicken', 'Party Food', false, ['Chicken thighs', 'Satay marinade', 'Peanut sauce', 'Bamboo skewers', 'Cucumber', 'Onion']),
+      d('f3', 'Honey-glazed cocktail sausages', 'protein', 'Pork', 'Party Food', false, ['Cocktail sausages', 'Honey', 'Tomato ketchup']),
+      d('v1', 'Garlic kai lan', 'veg', 'None', 'Chinese', true, ['Kai lan', 'Garlic', 'Oyster sauce']),
+      d('v2', 'Sambal kangkong', 'veg', 'None', 'Local', false, ['Kangkong', 'Sambal', 'Garlic']),
+      d('v3', 'Broccoli and carrot stir-fry', 'veg', 'None', 'Chinese', true, ['Broccoli', 'Carrots', 'Garlic']),
+      d('v4', 'Spinach in superior stock', 'veg', 'Egg', 'Chinese', false, ['Spinach', 'Century eggs', 'Salted eggs', 'Garlic']),
+      d('v5', 'French beans with minced pork', 'veg', 'Pork', 'Chinese', false, ['French beans', 'Minced pork', 'Garlic']),
+      d('v6', 'Bok choy with shiitake', 'veg', 'None', 'Chinese', false, ['Baby bok choy', 'Shiitake mushrooms', 'Oyster sauce']),
+      d('v7', 'Cabbage with dried shrimp', 'veg', 'Seafood', 'Local', false, ['Cabbage', 'Dried shrimp', 'Garlic']),
+      d('v8', 'Brinjal in garlic sauce', 'veg', 'None', 'Chinese', false, ['Brinjal', 'Garlic', 'Chilli', 'Light soy sauce']),
+      d('v9', 'Sayur lodeh', 'veg', 'None', 'Local', false, ['Cabbage', 'Long beans', 'Carrots', 'Coconut milk', 'Lodeh paste']),
+      d('wv1', 'Garden salad', 'veg', 'None', 'Western', false, ['Lettuce', 'Cherry tomatoes', 'Cucumber', 'Olive oil', 'Balsamic vinegar']),
+      d('wv2', 'Roasted vegetables', 'veg', 'None', 'Western', false, ['Zucchini', 'Capsicum', 'Pumpkin', 'Red onion', 'Olive oil']),
+      d('jv1', 'Spinach goma-ae', 'veg', 'None', 'Japanese', false, ['Spinach', 'Sesame dressing', 'Sesame seeds']),
+      d('fv1', 'Vegetable sticks with hummus', 'veg', 'None', 'Party Food', false, ['Carrots', 'Cucumber', 'Celery', 'Hummus']),
+      d('fv2', 'Coleslaw', 'veg', 'None', 'Party Food', false, ['Cabbage', 'Carrots', 'Mayonnaise', 'Lemon']),
+      d('s1', 'ABC soup', 'soup', 'Pork', 'Local', true, ['Pork ribs', 'Potatoes', 'Carrots', 'Tomatoes', 'Onion']),
+      d('s2', 'Lotus root soup', 'soup', 'Pork', 'Chinese', false, ['Pork ribs', 'Lotus root', 'Peanuts']),
+      d('s3', 'Winter melon soup', 'soup', 'Pork', 'Chinese', false, ['Winter melon', 'Pork ribs', 'Dried scallops']),
+      d('s4', 'Old cucumber soup', 'soup', 'Pork', 'Chinese', false, ['Old cucumber', 'Pork ribs', 'Red dates']),
+      d('s5', 'Watercress soup', 'soup', 'Pork', 'Chinese', false, ['Watercress', 'Pork ribs', 'Red dates']),
+      d('s6', 'Seaweed egg drop soup', 'soup', 'Egg', 'Chinese', false, ['Dried seaweed', 'Eggs', 'Spring onion']),
+      d('s7', 'Sweet corn soup', 'soup', 'Chicken', 'Chinese', false, ['Sweet corn', 'Chicken stock', 'Eggs']),
+      d('ws1', 'Cream of mushroom soup', 'soup', 'None', 'Western', false, ['Button mushrooms', 'Onion', 'Cooking cream', 'Chicken stock', 'Butter']),
+      d('ws2', 'Pumpkin soup', 'soup', 'None', 'Western', false, ['Pumpkin', 'Onion', 'Cooking cream', 'Chicken stock']),
+      d('ws3', 'Mashed potatoes', 'soup', 'None', 'Western', false, ['Potatoes', 'Butter', 'Milk']),
+      d('js1', 'Miso soup', 'soup', 'Tofu', 'Japanese', false, ['Miso paste', 'Silken tofu', 'Wakame', 'Spring onion']),
+      d('fs1', 'Garlic bread', 'soup', 'None', 'Party Food', false, ['Baguette', 'Butter', 'Garlic', 'Parsley']),
+      d('fs2', 'Potato wedges', 'soup', 'None', 'Party Food', false, ['Potatoes', 'Paprika', 'Olive oil']),
+      d('sm1', 'Pan-fried chicken thigh', 'protein', 'Chicken', 'Simple Meal', false, ['Chicken thighs', 'Garlic', 'Black pepper', 'Salt']),
+      d('sm2', 'Steamed minced pork patty', 'protein', 'Pork', 'Simple Meal', false, ['Minced pork', 'Light soy sauce', 'Spring onion', 'Cornflour']),
+      d('sm3', 'Fried eggs with soy sauce', 'protein', 'Egg', 'Simple Meal', false, ['Eggs', 'Light soy sauce', 'Spring onion']),
+      d('sm4', 'Blanched lettuce with oyster sauce', 'veg', 'None', 'Simple Meal', false, ['Lettuce', 'Oyster sauce', 'Garlic']),
+      d('sm5', 'Garlic cabbage stir-fry', 'veg', 'None', 'Simple Meal', false, ['Cabbage', 'Garlic']),
+      d('sm6', 'Simple tofu soup', 'soup', 'Tofu', 'Simple Meal', false, ['Silken tofu', 'Chicken stock', 'Spring onion']),
+      d('sm7', 'Steamed sweet potato', 'soup', 'None', 'Simple Meal', false, ['Sweet potatoes']),
+      d('m1', 'Chicken fried rice', 'meal', 'Chicken', 'Chinese', false, ['Cooked rice', 'Chicken breast', 'Eggs', 'Mixed vegetables', 'Light soy sauce']),
+      d('m2', 'Hainanese chicken rice', 'meal', 'Chicken', 'Local', true, ['Whole chicken', 'Rice', 'Ginger', 'Garlic', 'Cucumber']),
+      d('m3', 'Fried bee hoon', 'meal', 'Egg', 'Local', false, ['Bee hoon', 'Cabbage', 'Carrots', 'Eggs', 'Fish cake']),
+      d('m4', 'Fish soup bee hoon', 'meal', 'Fish', 'Local', false, ['Fish slices', 'Bee hoon', 'Tomatoes', 'Xiao bai cai', 'Ginger']),
+      d('m5', 'Japanese curry rice', 'meal', 'Chicken', 'Japanese', false, ['Chicken thighs', 'Potatoes', 'Carrots', 'Curry roux', 'Rice']),
+      d('m6', 'Prawn aglio olio', 'meal', 'Seafood', 'Western', false, ['Spaghetti', 'Prawns', 'Garlic', 'Chilli flakes', 'Olive oil'])
+    ].map((x) => { const st = this.STYLEMAP[x.id] || ['Other', false]; return Object.assign(x, { style: st[0], gravy: st[1] }); });
+  }
+
+  monday(key) { const d = this.parse(key); return this.shift(key, -((d.getDay() + 6) % 7)); }
+  fri(key) { const d = this.parse(key); return this.shift(key, -((d.getDay() + 2) % 7)); }
+  trips(y, m) {
+    const last = this.k(new Date(y, m, this.daysIn(y, m)));
+    const out = []; let t = this.shift(this.fri(this.k(new Date(y, m, 1))), -1);
+    while (this.shift(t, 1) <= last) { out.push(t); t = this.shift(t, 7); }
+    return out;
+  }
+  thuOf(key) { return this.shift(this.monday(key), 3); }
+  defaultThu(y, m) {
+    const now = new Date();
+    if (now.getFullYear() === y && now.getMonth() === m) return this.shift(this.k(now), (4 - now.getDay() + 7) % 7);
+    return this.trips(y, m)[0];
+  }
+  around(y, m, plans, pins, lib, seed, themes) {
+    let out = plans;
+    [-1, 1].forEach((o) => { const d = new Date(y, m + o, 1); out = this.fill(d.getFullYear(), d.getMonth(), out, pins, lib, seed, true, themes, 0); });
+    return out;
+  }
+  fullWeeks(y, m) {
+    const first = this.monday(this.k(new Date(y, m, 1)));
+    const last = this.k(new Date(y, m, this.daysIn(y, m)));
+    const weeks = []; let mon = first;
+    while (mon <= last) { const days = []; for (let i = 0; i < 7; i++) days.push(this.shift(mon, i)); weeks.push(days); mon = this.shift(mon, 7); }
+    return weeks;
+  }
+  cover(plans, startKey, pins, lib, seed, themes, perWeek) {
+    const months = {};
+    for (let i = 0; i < 12; i++) { const d = this.parse(this.shift(startKey, i)); months[d.getFullYear() + '-' + d.getMonth()] = [d.getFullYear(), d.getMonth()]; }
+    let out = plans;
+    Object.keys(months).forEach((mk) => { out = this.fill(months[mk][0], months[mk][1], out, pins, lib, seed, true, themes, perWeek); });
+    return out;
+  }
+  dlabel(key) { const d = this.parse(key); return this.DOW[d.getDay()] + ' ' + d.getDate() + ' ' + this.MON3[d.getMonth()]; }
+  vmatch(a, b) { a = String(a).toLowerCase().trim(); b = String(b).toLowerCase().trim(); return !!a && !!b && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0); }
+  dishHasVeg(d, v) { return (d.ing || []).some((x) => this.vmatch(x, v)) || this.vmatch(d.name, v); }
+  isWet(d) { return !!d && (!!d.gravy || d.style === 'Steamed'); }
+  isDeep(d) { return !!d && d.style === 'Deep Fried'; }
+  nightDishes(e, ids) { return this.slotsOf(e || {}).map((c) => ids[(e || {})[c]]).filter((x) => x); }
+  slotsOf(e) { if (e && e.eatOut) return []; return e && e.meal ? ['meal', 'veg'] : ['protein', 'veg', 'soup']; }
+  blankForm() { return { id: null, name: '', cat: 'protein', ptype: 'Chicken', theme: 'Chinese', style: 'Stir Fried', gravy: false, ing: ['', '', '', '', ''], fav: false }; }
+  padIng(a) { const out = (a || []).slice(); while (out.length < 5) out.push(''); return out; }
+  p2(n) { return (n < 10 ? '0' : '') + n; }
+  k(dt) { return dt.getFullYear() + '-' + this.p2(dt.getMonth() + 1) + '-' + this.p2(dt.getDate()); }
+  parse(key) { const a = key.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  shift(key, off) { const d = this.parse(key); return this.k(new Date(d.getFullYear(), d.getMonth(), d.getDate() + off)); }
+  daysIn(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  inMonth(key, y, m) { return !!key && key.indexOf(y + '-' + this.p2(m + 1) + '-') === 0; }
+  byId(lib) { const o = {}; (lib || this.state.library).forEach((d) => { o[d.id] = d; }); return o; }
+
+  rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  weeksOf(y, m) {
+    const weeks = []; let cur = null; const n = this.daysIn(y, m);
+    for (let d = 1; d <= n; d++) {
+      const dow = (new Date(y, m, d).getDay() + 6) % 7;
+      if (!cur || dow === 0) { cur = { first: d, last: d, days: [] }; weeks.push(cur); }
+      cur.days.push(d); cur.last = d;
+    }
+    return weeks;
+  }
+  weekIndexOf(dt) {
+    const ws = this.weeksOf(dt.getFullYear(), dt.getMonth());
+    for (let i = 0; i < ws.length; i++) if (ws[i].days.indexOf(dt.getDate()) >= 0) return i;
+    return 0;
+  }
+
+  pick(cat, key, plans, lib, rand, avoid, themes) {
+    const all = lib.filter((d) => d.cat === cat);
+    if (!all.length) return null;
+    let c = all;
+    const bro = cat === 'veg' ? (this._brother || {})[this.monday(key)] : null;
+    let broPool = false;
+    if (bro && bro.length) {
+      const any = c.filter((d) => bro.some((v) => this.dishHasVeg(d, v)));
+      if (any.length) {
+        const target = bro[((this.parse(key).getDay() + 6) % 7) % bro.length];
+        const one = any.filter((d) => this.dishHasVeg(d, target));
+        c = one.length ? one : any; broPool = true;
+      }
+    }
+    const theme = themes && themes[key];
+    if (theme && !broPool) { const tc = c.filter((d) => d.theme === theme); if (tc.length) c = tc; }
+    const ids = this.byId(lib);
+    const W = 13; // "within 2 weeks": the same dish needs a 14-day gap
+    const strict = cat === 'protein' || cat === 'meal';
+    const dist = {};
+    for (let o = -W; o <= W; o++) {
+      if (!o) continue;
+      const e = plans[this.shift(key, o)];
+      if (e && e[cat]) { const a = Math.abs(o); if (dist[e[cat]] === undefined || a < dist[e[cat]]) dist[e[cat]] = a; }
+    }
+    // sides and vegetables: at most half of the servings in a 2-week window may be repeats (favourites don't count)
+    let served = 0, reps = 0; const seen = {};
+    for (let o = -W; o < 0; o++) {
+      const e = plans[this.shift(key, o)]; const id = e && e[cat];
+      if (!id) continue;
+      served++;
+      if (seen[id] && !(ids[id] && ids[id].fav)) reps++;
+      seen[id] = true;
+    }
+    const capOk = reps + 1 <= Math.floor((served + 1) * 0.5);
+    const near = [plans[this.shift(key, -1)], plans[this.shift(key, 1)]]
+      .map((e) => (e && e.protein && ids[e.protein] ? ids[e.protein].ptype : null));
+    const todayDish = plans[key] && (plans[key].protein || plans[key].meal) ? ids[plans[key].protein || plans[key].meal] : null;
+    const today = todayDish ? todayDish.ptype : null;
+    // night rules: one deep-fried dish per night, one deep-fried day per Mon-Sun week,
+    // mixed cooking styles, and always a dish with gravy or a steamed dish
+    const night = plans[key] || {};
+    const target = (cat === 'meal' || night.meal) ? ['meal', 'veg'] : ['protein', 'veg', 'soup'];
+    const others = target.filter((c2) => c2 !== cat).map((c2) => ids[night[c2]]).filter((x) => x);
+    const remaining = target.filter((c2) => c2 !== cat && !night[c2]).length;
+    const nightDeep = others.some((x) => this.isDeep(x));
+    const wetSoFar = others.some((x) => this.isWet(x));
+    const needWet = !wetSoFar && remaining === 0;
+    const otherStyles = others.map((x) => x.style).filter((st) => st && st !== 'Other');
+    const mon = this.monday(key);
+    let weekDeep = false;
+    for (let i = 0; i < 7; i++) { const k2 = this.shift(mon, i); if (k2 === key) continue; if (this.nightDishes(plans[k2], ids).some((x) => this.isDeep(x))) weekDeep = true; }
+    const weigh = (list, level) => list.map((d) => {
+      if (d.id === avoid) return 0;
+      if (level < 2) {
+        if (this.isDeep(d) && (nightDeep || weekDeep)) return 0;
+        if (needWet && !this.isWet(d)) return 0;
+      }
+      const dd = dist[d.id];
+      let x;
+      if (dd === undefined) x = 1;
+      else if (broPool) x = 0.2 + 0.6 * dd / W;
+      else if (level >= 1) x = 0.02 + 0.1 * dd / W;
+      else if (dd <= 2) x = 0;
+      else if (strict) x = d.fav ? 0.1 + 0.4 * dd / W : 0;
+      else x = (d.fav || capOk) ? 0.1 + 0.4 * dd / W : 0;
+      if (d.style && d.style !== 'Other' && otherStyles.indexOf(d.style) >= 0) x *= 0.08;
+      if (!wetSoFar && remaining > 0 && this.isWet(d)) x *= 1.6;
+      if (this.isDeep(d)) x *= 0.6;
+      if (d.fav) x *= 2;
+      if (cat === 'protein' && near.indexOf(d.ptype) >= 0) x *= 0.2;
+      if (cat !== 'protein' && cat !== 'meal' && today && d.ptype === today && d.ptype !== 'None') x *= 0.5;
+      if (cat !== 'protein' && cat !== 'meal' && todayDish && d.theme && d.theme === todayDish.theme) x *= 2;
+      return x;
+    });
+    const pool0 = c;
+    let w = [], total = 0;
+    for (let level = 0; level < 3 && total <= 0; level++) {
+      c = pool0; w = weigh(c, level); total = w.reduce((a, b) => a + b, 0);
+      if (total <= 0 && pool0 !== all && !broPool) { c = all; w = weigh(c, level); total = w.reduce((a, b) => a + b, 0); }
+    }
+    if (total <= 0) {
+      let best = null, bd = -1;
+      c.forEach((d) => { if (d.id === avoid) return; const dd = dist[d.id] === undefined ? 99 : dist[d.id]; if (dd > bd) { bd = dd; best = d.id; } });
+      return best || avoid || c[0].id;
+    }
+    let r = rand() * total;
+    for (let i = 0; i < c.length; i++) { r -= w[i]; if (r <= 0) return c[i].id; }
+    return c[c.length - 1].id;
+  }
+
+  fill(y, m, plans, pins, lib, seed, onlyMissing, themes, perWeek) {
+    const out = Object.assign({}, plans);
+    const rand = this.rng(seed * 7919 + y * 12 + m);
+    const n = this.daysIn(y, m);
+    const keys = [];
+    for (let d = 1; d <= n; d++) keys.push(this.k(new Date(y, m, d)));
+    const ids = this.byId(lib);
+    keys.forEach((key) => {
+      if (onlyMissing && out[key]) return;
+      if ((this._eatOut || {})[key]) { out[key] = { eatOut: true }; return; }
+      const p = pins[key] || {};
+      const e = {};
+      if (p.meal && ids[p.meal]) { e.meal = p.meal; if (p.veg && ids[p.veg]) e.veg = p.veg; }
+      else this.CATS.forEach((c) => { if (p[c.id] && ids[p[c.id]]) e[c.id] = p[c.id]; });
+      if (p.extra && ids[p.extra]) e.extra = p.extra;
+      out[key] = e;
+    });
+    if (lib.some((d) => d.cat === 'meal')) {
+      keys.forEach((key) => {
+        if (onlyMissing && plans[key]) return;
+        if (this.parse(key).getDay() !== 5) return;
+        if (out[key] && out[key].eatOut) return;
+        const p = pins[key] || {};
+        if (p.protein || p.soup || p.meal) return;
+        out[key] = Object.assign({ meal: this.pick('meal', key, out, lib, rand, null, themes) }, p.veg ? { veg: p.veg } : {}, p.extra && ids[p.extra] ? { extra: p.extra } : {});
+      });
+    }
+    keys.forEach((key) => {
+      if (onlyMissing && plans[key]) return;
+      this.slotsOf(out[key]).forEach((cat) => {
+        if (!out[key][cat]) out[key] = Object.assign({}, out[key], { [cat]: this.pick(cat, key, out, lib, rand, null, themes) });
+      });
+    });
+    return out;
+  }
+
+  componentDidMount() {
+    try {
+      let raw = window.localStorage.getItem(this.STORE);
+      let old = false;
+      if (!raw) { raw = window.localStorage.getItem(this.OLDSTORE); old = !!raw; }
+      if (raw) {
+        const s = JSON.parse(raw);
+        if (s && Array.isArray(s.library)) {
+          let lib = s.library.map((d) => (d.style === undefined ? Object.assign({}, d, { style: (this.STYLEMAP[d.id] || ['Other'])[0], gravy: (this.STYLEMAP[d.id] || ['Other', false])[1] }) : d))
+            .map((d) => (d.style === 'Other' && this.STYLEMAP[d.id] && this.STYLEMAP[d.id][0] === 'Steamed' && !(s.seenSets || []).includes('steamed') ? Object.assign({}, d, { style: 'Steamed' }) : d));
+          if (old) {
+            const sm = this.sample(); const smap = {}; sm.forEach((d) => { smap[d.id] = d; });
+            lib = lib.map((d) => Object.assign({}, d, { theme: d.theme || (smap[d.id] ? smap[d.id].theme : 'Chinese') }));
+            const have = {}; lib.forEach((d) => { have[d.id] = true; });
+            lib = lib.concat(sm.filter((d) => !have[d.id] && !/^[pvs][0-9]+$/.test(d.id)));
+          }
+          const seen = s.seenSets || [];
+          if (seen.indexOf('meals') < 0) {
+            const have3 = {}; lib.forEach((d) => { have3[d.id] = true; });
+            lib = lib.concat(this.sample().filter((d) => /^m[0-9]+$/.test(d.id) && !have3[d.id]));
+          }
+          if (seen.indexOf('simple') < 0) {
+            const have2 = {}; lib.forEach((d) => { have2[d.id] = true; });
+            lib = lib.concat(this.sample().filter((d) => /^sm[0-9]+$/.test(d.id) && !have2[d.id]));
+          }
+          const th = s.nightThemes || {};
+          const mpw = s.mealsPerWeek || 0;
+          const bvIn = s.brotherVeg || {}; const bv = {};
+          Object.keys(bvIn).forEach((k) => { const nk = this.parse(k).getDay() === 5 ? this.shift(k, 3) : k; bv[nk] = bvIn[k]; });
+          s.brotherVeg = bv;
+          this._brother = bv;
+          this._eatOut = s.eatOut || {};
+          const plans = this.fill(this.state.year, this.state.month, s.plans || {}, s.pins || {}, lib, s.seed || 1, true, th, mpw);
+          const plans2 = this.around(this.state.year, this.state.month, this.cover(plans, this.state.shopThu, s.pins || {}, lib, s.seed || 1, th, mpw), s.pins || {}, lib, s.seed || 1, th);
+          this.setState({ library: lib, plans: plans2, pins: s.pins || {}, checked: s.checked || {}, seed: s.seed || 1, nightThemes: th, mealsPerWeek: mpw, brotherVeg: s.brotherVeg || {}, eatOut: s.eatOut || {} });
+        }
+      }
+    } catch (e) {}
+  }
+  componentDidUpdate() {
+    try {
+      const s = this.state;
+      window.localStorage.setItem(this.STORE, JSON.stringify({ library: s.library, plans: s.plans, pins: s.pins, checked: s.checked, seed: s.seed, nightThemes: s.nightThemes, mealsPerWeek: s.mealsPerWeek, brotherVeg: s.brotherVeg, eatOut: s.eatOut, seenSets: ['simple', 'meals', 'steamed'] }));
+    } catch (e) {}
+  }
+
+  goMonth(delta) {
+    const s = this.state;
+    const dt = new Date(s.year, s.month + delta, 1);
+    const y = dt.getFullYear(), m = dt.getMonth();
+    const thu = this.defaultThu(y, m);
+    let plans = this.fill(y, m, s.plans, s.pins, s.library, s.seed, true, s.nightThemes, s.mealsPerWeek);
+    plans = this.cover(plans, thu, s.pins, s.library, s.seed, s.nightThemes, s.mealsPerWeek);
+    plans = this.around(y, m, plans, s.pins, s.library, s.seed, s.nightThemes);
+    const today = new Date();
+    const sel = (today.getFullYear() === y && today.getMonth() === m) ? this.k(today) : this.k(dt);
+    this.setState({ year: y, month: m, plans: plans, selected: sel, craveDate: '', notice: '' });
+  }
+
+  replan(perWeek) {
+    const s = this.state;
+    const pw = perWeek === undefined ? s.mealsPerWeek : perWeek;
+    const seed = s.seed + 1;
+    const plans = Object.assign({}, s.plans);
+    Object.keys(plans).forEach((key) => { if (this.inMonth(key, s.year, s.month)) delete plans[key]; });
+    const out = this.fill(s.year, s.month, plans, s.pins, s.library, seed, true, s.nightThemes, pw);
+    this.setState({ plans: out, seed: seed, mealsPerWeek: pw, notice: 'New plan for ' + this.MONTHS[s.month] + '. Pinned dishes kept.' + (pw && !s.library.some((d) => d.cat === 'meal') ? ' Add a simple meal under Our menu to get simple meal nights.' : '') });
+  }
+
+  setSlot(key, cat, id, pin) {
+    const s = this.state;
+    const plans = Object.assign({}, s.plans);
+    const e = Object.assign({}, plans[key] || {}, { [cat]: id });
+    const pins = Object.assign({}, s.pins);
+    const p = Object.assign({}, pins[key] || {});
+    if (pin) p[cat] = id; else delete p[cat];
+    if (cat === 'meal') { delete e.protein; delete e.soup; delete p.protein; delete p.soup; }
+    if ((cat === 'protein' || cat === 'soup') && e.meal) {
+      delete e.meal; delete p.meal;
+      plans[key] = e;
+      ['protein', 'soup'].forEach((c) => { if (!e[c]) e[c] = this.pick(c, key, plans, s.library, Math.random, null, s.nightThemes); });
+    }
+    plans[key] = e;
+    pins[key] = p;
+    return { plans: plans, pins: pins };
+  }
+  swap(key, cat) {
+    const s = this.state;
+    const cur = (s.plans[key] || {})[cat] || null;
+    const id = this.pick(cat, key, s.plans, s.library, Math.random, cur, s.nightThemes);
+    const upd = this.setSlot(key, cat, id, false);
+    this.setState(Object.assign(upd, { notice: '' }));
+  }
+  pinDish(key, id) {
+    const d = this.byId()[id];
+    if (!d) return null;
+    return this.setSlot(key, d.cat, id, true);
+  }
+  toggleMeal(key) {
+    const s = this.state;
+    const e = s.plans[key] || {};
+    if (e.meal) {
+      const plans = Object.assign({}, s.plans); const ne = Object.assign({}, e); delete ne.meal; plans[key] = ne;
+      ['protein', 'soup'].forEach((c) => { ne[c] = this.pick(c, key, plans, s.library, Math.random, null, s.nightThemes); });
+      const pins = Object.assign({}, s.pins); const p = Object.assign({}, pins[key] || {}); delete p.meal; p.protein = ne.protein; p.soup = ne.soup; pins[key] = p;
+      this.setState({ plans: plans, pins: pins, notice: 'Back to three dishes for this night.' });
+    } else {
+      const id = this.pick('meal', key, s.plans, s.library, Math.random, null, s.nightThemes);
+      if (!id) { this.setState({ notice: 'Add a simple meal under Our menu first.' }); return; }
+      this.setState(Object.assign(this.setSlot(key, 'meal', id, true), { notice: 'Simple meal night: ' + this.byId()[id].name + ' with a vegetable dish.' }));
+    }
+  }
+  unpin(key, cat) {
+    const s = this.state;
+    const pins = Object.assign({}, s.pins);
+    const p = Object.assign({}, pins[key] || {});
+    delete p[cat]; pins[key] = p;
+    this.setState({ pins: pins });
+  }
+
+  openPrint(mode) {
+    this.setState({ printMode: mode });
+    try { window.scrollTo(0, 0); } catch (e) {}
+    setTimeout(() => { try { window.print(); } catch (e) {} }, 500);
+  }
+  setExtra(key, id) {
+    const s = this.state;
+    const plans = Object.assign({}, s.plans); const pins = Object.assign({}, s.pins);
+    const e = Object.assign({}, plans[key] || {}); const p = Object.assign({}, pins[key] || {});
+    if (id) { e.extra = id; p.extra = id; } else { delete e.extra; delete p.extra; }
+    plans[key] = e; pins[key] = p;
+    this.setState({ plans: plans, pins: pins, notice: '' });
+  }
+  setEatOut(key, on) {
+    const s = this.state;
+    const eo = Object.assign({}, s.eatOut);
+    const plans = Object.assign({}, s.plans), pins = Object.assign({}, s.pins), th = Object.assign({}, s.nightThemes);
+    let H = key; Object.keys(plans).forEach((k) => { if (k > H) H = k; });
+    const seq = (a, b, map) => { const out = []; for (let k = a; k <= b; k = this.shift(k, 1)) if (!map[k] && this.parse(k).getDay() !== 5) out.push(k); return out; };
+    const move = (from, to) => {
+      const M = from.map((k) => [plans[k], pins[k], th[k]]);
+      from.forEach((k) => { delete plans[k]; delete pins[k]; delete th[k]; });
+      to.forEach((k, i) => { if (!M[i]) return; if (M[i][0]) plans[k] = M[i][0]; if (M[i][1]) pins[k] = M[i][1]; if (M[i][2]) th[k] = M[i][2]; });
+    };
+    const when = this.dlabel(key);
+    let note;
+    if (on) {
+      const from = [key].concat(seq(this.shift(key, 1), H, eo));
+      eo[key] = true;
+      const to = seq(this.shift(key, 1), this.shift(H, 8), eo);
+      move(from, to.slice(0, from.length));
+      plans[key] = { eatOut: true };
+      note = 'Eating out on ' + when + '. Its menu moves to ' + this.dlabel(to[0]) + ', and the rest of the plan moves along by one night. Fridays stay simple meal nights.';
+    } else {
+      delete eo[key];
+      const from = seq(this.shift(key, 1), H, eo);
+      const to = [key].concat(from.slice(0, -1));
+      delete plans[key];
+      move(from, to);
+      note = 'Cooking again on ' + when + '. The menus moved back by one day.';
+    }
+    this._eatOut = eo;
+    let out = this.fill(s.year, s.month, plans, pins, s.library, s.seed, true, th, 0);
+    out = this.around(s.year, s.month, out, pins, s.library, s.seed, th);
+    out = this.cover(out, s.shopThu, pins, s.library, s.seed, th, 0);
+    this.setState({ eatOut: eo, plans: out, pins: pins, nightThemes: th, notice: note });
+  }
+
+  pickTrip(thu, extra) {
+    const s = this.state;
+    const plans = this.cover(s.plans, thu, s.pins, s.library, s.seed, s.nightThemes, s.mealsPerWeek);
+    this.setState(Object.assign({ shopThu: thu, plans: plans, notice: '' }, extra || {}));
+  }
+  setBrother(monKey, list, extraNote) {
+    const s = this.state;
+    const bv = Object.assign({}, s.brotherVeg);
+    if (list.length) bv[monKey] = list; else delete bv[monKey];
+    this._brother = bv;
+    let lib = s.library;
+    const made = [];
+    list.forEach((v) => {
+      if (!lib.some((d) => d.cat === 'veg' && this.dishHasVeg(d, v))) {
+        const nd = { id: 'b' + Date.now() + made.length, name: 'Stir-fried ' + v.toLowerCase() + ' with garlic', cat: 'veg', ptype: 'None', theme: 'Chinese', fav: false, ing: [v, 'Garlic', 'Oyster sauce'] };
+        lib = lib.concat([nd]); made.push(nd.name);
+      }
+    });
+    let plans = Object.assign({}, s.plans);
+    const days = [];
+    for (let i = 0; i < 7; i++) days.push(this.shift(monKey, i));
+    plans = this.cover(plans, this.shift(monKey, -1), s.pins, lib, s.seed, s.nightThemes, s.mealsPerWeek);
+    const months = {};
+    days.forEach((k) => { const d = this.parse(k); months[d.getFullYear() + '-' + d.getMonth()] = [d.getFullYear(), d.getMonth()]; });
+    Object.keys(months).forEach((mk) => { plans = this.fill(months[mk][0], months[mk][1], plans, s.pins, lib, s.seed, true, s.nightThemes, s.mealsPerWeek); });
+    days.forEach((k) => {
+      if ((s.pins[k] || {}).veg) return;
+      plans[k] = Object.assign({}, plans[k] || {});
+      plans[k].veg = null;
+      plans[k].veg = this.pick('veg', k, plans, lib, Math.random, null, s.nightThemes);
+    });
+    let note = extraNote || '';
+    if (made.length) note += (note ? ' ' : '') + 'No dish on your menu used ' + (made.length > 1 ? 'some of these' : 'that veggie') + ', so I added: ' + made.join(', ') + '.';
+    this.setState({ brotherVeg: bv, library: lib, plans: plans, brotherDraft: '', notice: note });
+  }
+
+  setNightTheme(key, theme) {
+    const s = this.state;
+    const th = Object.assign({}, s.nightThemes);
+    if (theme) th[key] = theme; else delete th[key];
+    const p = s.pins[key] || {};
+    const plans = Object.assign({}, s.plans);
+    plans[key] = Object.assign({}, plans[key] || {});
+    let missing = [];
+    this.slotsOf(plans[key]).forEach((cat) => { if (!p[cat]) plans[key][cat] = null; });
+    this.slotsOf(plans[key]).forEach((cat) => {
+      if (p[cat]) return;
+      plans[key][cat] = this.pick(cat, key, plans, s.library, Math.random, null, th);
+      if (theme && !s.library.some((d) => d.cat === cat && d.theme === theme)) missing.push(this.LABEL[cat].toLowerCase());
+    });
+    const dt = this.parse(key);
+    const when = this.DOWL[dt.getDay()] + ' ' + dt.getDate() + ' ' + this.MON3[dt.getMonth()];
+    let note = theme ? when + ' is now a ' + theme + ' night.' : when + ' is back to any cuisine.';
+    if (missing.length) note += ' Your menu has no ' + theme + ' ' + missing.join(', ') + ' yet, so ' + (missing.length > 1 ? 'those slots use other cuisines.' : 'that slot uses another cuisine.');
+    this.setState({ nightThemes: th, plans: plans, notice: note });
+  }
+
+  saveDish(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const s = this.state; const f = s.form;
+    const name = (f.name || '').trim();
+    if (!name) { this.setState({ notice: 'Give the dish a name first.' }); return; }
+    const ing = (Array.isArray(f.ing) ? f.ing : String(f.ing || '').split(',')).map((x) => String(x).trim()).filter((x) => x);
+    let lib;
+    if (f.id) {
+      lib = s.library.map((d) => (d.id === f.id ? Object.assign({}, d, { name: name, cat: f.cat, ptype: f.ptype, theme: f.theme, style: f.style, gravy: !!f.gravy, ing: ing, fav: f.fav }) : d));
+    } else {
+      lib = s.library.concat([{ id: 'u' + Date.now(), name: name, cat: f.cat, ptype: f.ptype, theme: f.theme, style: f.style, gravy: !!f.gravy, ing: ing, fav: f.fav }]);
+    }
+    this.setState({ library: lib, form: this.blankForm(), notice: (f.id ? 'Saved ' : 'Added ') + name + '. Re-plan the month to mix it in, or put it on a night yourself.' });
+  }
+  removeDish(id) {
+    const s = this.state;
+    const dish = this.byId()[id];
+    const lib = s.library.filter((d) => d.id !== id);
+    const plans = Object.assign({}, s.plans);
+    const pins = {};
+    Object.keys(s.pins).forEach((key) => {
+      const p = Object.assign({}, s.pins[key]);
+      Object.keys(p).forEach((c) => { if (p[c] === id) delete p[c]; });
+      pins[key] = p;
+    });
+    Object.keys(plans).forEach((key) => {
+      const e = plans[key];
+      Object.keys(e).forEach((c) => {
+        if (e[c] === id) {
+          plans[key] = Object.assign({}, plans[key], { [c]: null });
+          plans[key][c] = this.pick(c, key, plans, lib, Math.random, null, s.nightThemes);
+          if (c === 'meal' && !plans[key].meal) {
+            delete plans[key].meal;
+            ['protein', 'soup'].forEach((x) => { plans[key][x] = this.pick(x, key, plans, lib, Math.random, null, s.nightThemes); });
+          }
+        }
+      });
+    });
+    const form = s.form.id === id ? this.blankForm() : s.form;
+    this.setState({ library: lib, plans: plans, pins: pins, form: form, notice: dish ? 'Removed ' + dish.name + '. Nights that had it got a new pick.' : '' });
+  }
+  toggleFav(id) {
+    this.setState({ library: this.state.library.map((d) => (d.id === id ? Object.assign({}, d, { fav: !d.fav }) : d)) });
+  }
+  editDish(id) {
+    const d = this.byId()[id];
+    if (!d) return;
+    this.setState({ form: { id: d.id, name: d.name, cat: d.cat, ptype: d.ptype || 'None', theme: d.theme || 'Chinese', style: d.style || 'Other', gravy: !!d.gravy, ing: this.padIng(d.ing), fav: !!d.fav }, notice: '' });
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  setForm(patch) { this.setState({ form: Object.assign({}, this.state.form, patch) }); }
+
+  shopData(thu) {
+    const s = this.state; const ids = this.byId();
+    const days = []; for (let i = 4; i <= 10; i++) days.push(this.shift(thu, i));
+    const map = {}; let meals = 0;
+    days.forEach((dk) => {
+      const e = s.plans[dk] || {};
+      this.slotsOf(e).concat(e.extra && !e.eatOut ? ['extra'] : []).forEach((c) => {
+        const dish = ids[e[c]];
+        if (!dish) return;
+        meals++;
+        (dish.ing || []).forEach((raw) => {
+          const lc = raw.toLowerCase();
+          if (!map[lc]) map[lc] = { name: raw, count: 0, dishes: [] };
+          map[lc].count++;
+          if (map[lc].dishes.indexOf(dish.name) < 0) map[lc].dishes.push(dish.name);
+        });
+      });
+    });
+    const wk = 'thu' + thu;
+    const bro = s.brotherVeg[days[0]] || [];
+    const isB = (lc) => bro.some((v) => this.vmatch(lc, v));
+    const fromB = Object.keys(map).sort().filter(isB).map((lc) => ({ name: map[lc].name, meta: map[lc].dishes.join(', ') }));
+    const items = Object.keys(map).sort().filter((lc) => !isB(lc)).map((lc) => {
+      const it = map[lc];
+      const ck = wk + '|' + lc;
+      const checked = !!s.checked[ck];
+      return {
+        name: it.name, checked: checked,
+        meta: it.count + (it.count > 1 ? ' dishes' : ' dish') + ' · ' + it.dishes.join(', '),
+        deco: checked ? 'line-through' : 'none', opacity: checked ? '0.55' : '1', boxFill: checked ? '#707072' : '#ffffff',
+        toggle: () => { const c = Object.assign({}, this.state.checked); if (c[ck]) delete c[ck]; else c[ck] = true; this.setState({ checked: c }); }
+      };
+    });
+    const left = items.filter((i) => !i.checked).length;
+    return {
+      wk: wk, items: items, empty: items.length === 0, fromB: fromB, hasFromB: fromB.length > 0, fromBText: fromB.map((x) => x.name).join(', '), days: days,
+      title: 'Shop on ' + this.dlabel(thu),
+      range: 'For next week\'s menu: ' + this.dlabel(days[0]) + ' to ' + this.dlabel(days[6]),
+      summary: items.length + ' ingredients to buy for ' + meals + ' dishes · ' + left + ' still to buy' + (fromB.length ? ' · veggies from Brother left out' : '')
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const y = s.year, m = s.month;
+    const ids = this.byId();
+    const todayKey = this.k(new Date());
+    const selKey = this.inMonth(s.selected, y, m) ? s.selected : this.k(new Date(y, m, 1));
+    const ink = '#111111', white = '#ffffff', cloud = '#eef5f3', blue = '#2b5c8a', green = '#2e7d5b';
+
+    const tabs = [['plan', 'Plan'], ['shop', 'Shopping list'], ['menu', 'Our menu']].map((t) => {
+      const on = s.tab === t[0];
+      return { label: t[1], bg: on ? blue : white, fg: on ? white : ink, border: on ? blue : '#cacacb', go: () => this.setState({ tab: t[0], notice: '' }) };
+    });
+
+    const catShort = this.LABEL;
+    const weeks = this.fullWeeks(y, m).map((wk, i) => ({
+      label: 'Week ' + (i + 1),
+      range: 'Mon ' + this.parse(wk[0]).getDate() + ' ' + this.MON3[this.parse(wk[0]).getMonth()] + ' to Sun ' + this.parse(wk[6]).getDate() + ' ' + this.MON3[this.parse(wk[6]).getMonth()],
+      shop: () => this.pickTrip(this.shift(wk[0], -4), { tab: 'shop' }),
+      days: wk.map((key) => {
+        const dt = this.parse(key); const d = dt.getDate(); const inM = this.inMonth(key, y, m);
+        const e = s.plans[key] || {}; const p = s.pins[key] || {};
+        const sel = key === selKey;
+        const nt = s.nightThemes[key];
+        return {
+          label: this.DOW[dt.getDay()] + ' ' + d + (inM ? '' : ' ' + this.MON3[dt.getMonth()]),
+          disabled: !inM, opacity: inM ? '1' : '0.5',
+          eatOut: !!e.eatOut, eoLabel: 'Eat out on ' + this.dlabel(key),
+          eoBg: e.eatOut ? '#2b5c8a' : '#ffffff', eoFg: e.eatOut ? '#ffffff' : ink,
+          toggleEatOut: () => this.setEatOut(key, !e.eatOut),
+          tag: [key === todayKey ? 'Today' : '', dt.getDay() === 4 ? 'Shop day' : '', e.eatOut ? 'Eat out' : (dt.getDay() === 5 ? 'Simple meal' : ''), nt || ''].filter((t) => t).join(' · '),
+          selected: sel ? 'true' : 'false',
+          bg: sel ? blue : cloud, fg: sel ? white : ink, sub: sel ? '#e3edf7' : '#4b4b4d',
+          select: () => { this.setState({ selected: key, craveDate: key, notice: '' }); try { if (window.innerWidth < 760) { const el = document.getElementById('night-panel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } catch (e) {} },
+          dishes: e.eatOut ? [{ bg: '#ffffff', fg: ink, catLine: 'Eat out', pinText: '', name: 'No cooking tonight', ing: '' }] : this.slotsOf(e).map((c) => ({ bg: this.COL[c].bg, fg: this.COL[c].fg, catLine: this.LABEL[c] + (ids[e[c]] && ids[e[c]].theme ? ' · ' + ids[e[c]].theme : ''), pinText: (p[c] ? ' · pinned' : '') + (c === 'veg' && ids[e[c]] && (s.brotherVeg[this.monday(key)] || []).some((v) => this.dishHasVeg(ids[e[c]], v)) ? ' · from Brother' : ''), name: ids[e[c]] ? ids[e[c]].name : 'Nothing yet', ing: ids[e[c]] ? (ids[e[c]].ing || []).join(', ') : '' })).concat([{ bg: '#ffffff', fg: ink, catLine: '4th dish', pinText: '', name: ids[e.extra] ? ids[e.extra].name : '\u00a0', ing: ids[e.extra] ? (ids[e.extra].ing || []).join(', ') : '' }])
+        };
+      })
+    }));
+
+    const sdt = this.parse(selKey);
+    const se = s.plans[selKey] || {}; const sp = s.pins[selKey] || {};
+    const hasP = !!ids[se.protein] || (!!ids[se.meal] && ids[se.meal].ptype !== 'None'), hasV = !!ids[se.veg];
+    const hasMeals = s.library.some((d) => d.cat === 'meal');
+    const missing = [];
+    if (!hasP) missing.push('a protein');
+    if (!hasV) missing.push('a vegetable');
+    const nd = this.nightDishes(se, ids);
+    const warn = [];
+    if (nd.filter((x) => this.isDeep(x)).length > 1) warn.push('more than one deep-fried dish');
+    if (nd.length && !nd.some((x) => this.isWet(x))) warn.push('no dish with gravy and no steamed dish');
+    const mon0 = this.monday(selKey); let deepDays = 0;
+    for (let i = 0; i < 7; i++) if (this.nightDishes(s.plans[this.shift(mon0, i)], ids).some((x) => this.isDeep(x))) deepDays++;
+    if (deepDays > 1 && nd.some((x) => this.isDeep(x))) warn.push('another deep-fried night this week');
+    const wetDish = nd.find((x) => this.isWet(x));
+    const isEO = !!se.eatOut;
+    const day = {
+      eatOut: isEO, isEatOut: isEO, cooking: !isEO,
+      toggleEatOut: () => this.setEatOut(selKey, !isEO),
+      extra: {
+        name: ids[se.extra] ? ids[se.extra].name : '',
+        ing: ids[se.extra] ? (ids[se.extra].ing || []).join(', ') : '',
+        has: !!ids[se.extra],
+        choose: (ev) => { const v = ev && ev.target ? ev.target.value : ''; if (v) this.setExtra(selKey, v); },
+        clear: () => this.setExtra(selKey, null)
+      },
+      theme: s.nightThemes[selKey] || '',
+      setTheme: (ev) => this.setNightTheme(selKey, ev.target.value),
+      title: this.DOWL[sdt.getDay()] + ' ' + sdt.getDate() + ' ' + this.MONTHS[m],
+      status: isEO ? 'Eating out tonight' : missing.length ? 'Missing ' + missing.join(' and ') + '. Add one under Our menu.' : (warn.length ? 'Check this night: ' + warn.join(', ') + '. Swap a dish to fix it.' : 'Protein and vegetable covered · ' + (wetDish ? (wetDish.style === 'Steamed' && !wetDish.gravy ? 'steamed: ' : 'gravy: ') + wetDish.name : '')),
+      statusColor: isEO ? green : ((missing.length || warn.length) ? ink : green),
+      canToggle: hasMeals || !!se.meal,
+      toggleLabel: se.meal ? 'Back to three dishes' : 'Make it a simple meal',
+      toggleMeal: () => this.toggleMeal(selKey),
+      slots: this.slotsOf(se).map((cid) => {
+        const c = { id: cid, label: this.LABEL[cid] };
+        const dish = ids[se[c.id]];
+        return {
+          cat: c.label, catLine: c.label + (dish && dish.theme ? ' · ' + dish.theme : '') + (dish && dish.style ? ' · ' + dish.style : '') + (dish && dish.gravy ? ' · gravy' : ''), bg: this.COL[c.id].bg, fg: this.COL[c.id].fg,
+          name: dish ? dish.name : 'Nothing to pick from yet',
+          ing: dish ? (dish.ing || []).join(', ') : 'Add a dish of this kind under Our menu.',
+          pinned: !!sp[c.id],
+          options: s.library.filter((d) => d.cat === c.id).map((d) => ({ id: d.id, name: d.name })),
+          swap: () => this.swap(selKey, c.id),
+          unpin: () => this.unpin(selKey, c.id),
+          choose: (ev) => { const v = ev && ev.target ? ev.target.value : ''; if (!v) return; const u = this.pinDish(selKey, v); if (u) this.setState(Object.assign(u, { notice: '' })); }
+        };
+      })
+    };
+
+    const order = { protein: 0, veg: 1, soup: 2, meal: 3 };
+    const allDishes = s.library.slice().sort((a, b) => (order[a.cat] - order[b.cat]) || a.name.localeCompare(b.name))
+      .map((d) => ({ id: d.id, label: d.name + ' (' + catShort[d.cat] + ')' }));
+    const dateOptions = [];
+    for (let d = 1; d <= this.daysIn(y, m); d++) {
+      const dt = new Date(y, m, d);
+      dateOptions.push({ key: this.k(dt), label: this.DOW[dt.getDay()] + ' ' + d + ' ' + this.MON3[m] });
+    }
+    const craveDate = this.inMonth(s.craveDate, y, m) ? s.craveDate : selKey;
+
+    const thu = s.shopThu || this.thuOf(this.k(new Date()));
+    const shop = this.shopData(thu);
+    const tMon = this.shift(thu, 4);
+    const tEnd = this.parse(this.shift(tMon, 6)); const tSt = this.parse(tMon);
+    const bList = s.brotherVeg[tMon] || [];
+    const vegNames = {};
+    s.library.filter((d) => d.cat === 'veg').forEach((d) => { const v = (d.ing || [])[0]; if (v && !bList.some((b) => this.vmatch(b, v))) vegNames[v.toLowerCase()] = v; });
+    const ids2 = this.byId();
+    const summary = bList.map((v) => {
+      const nights = []; const dishes = [];
+      for (let i = 0; i < 7; i++) {
+        const k = this.shift(tMon, i); const dish = ids2[(s.plans[k] || {}).veg];
+        if (dish && this.dishHasVeg(dish, v)) { nights.push(this.DOW[this.parse(k).getDay()] + ' ' + this.parse(k).getDate()); if (dishes.indexOf(dish.name) < 0) dishes.push(dish.name); }
+      }
+      return { name: v, nights: nights.length ? nights.join(', ') : 'Not on the menu yet', dishes: dishes.join(', ') || '–', n: nights.length };
+    });
+    const brother = {
+      summary: summary,
+      countText: bList.length + (bList.length === 1 ? ' veggie' : ' veggies') + ' · ' + summary.reduce((a, r) => a + r.n, 0) + ' of 7 nights',
+      range: 'Mon ' + tSt.getDate() + ' ' + this.MON3[tSt.getMonth()] + ' to Sun ' + tEnd.getDate() + ' ' + this.MON3[tEnd.getMonth()],
+      draft: s.brotherDraft,
+      setDraft: (ev) => this.setState({ brotherDraft: ev.target.value }),
+      add: (ev) => {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        const v = (this.state.brotherDraft || '').trim();
+        if (!v) return;
+        if (bList.some((b) => b.toLowerCase() === v.toLowerCase())) { this.setState({ brotherDraft: '' }); return; }
+        const nv = v.charAt(0).toUpperCase() + v.slice(1);
+        this.setBrother(tMon, bList.concat([nv]), nv + ' from Brother goes into the week of Mon ' + tSt.getDate() + ' ' + this.MON3[tSt.getMonth()] + '.');
+      },
+      items: bList.map((v) => ({ name: v, removeLabel: 'Remove ' + v, remove: () => this.setBrother(tMon, bList.filter((x) => x !== v), v + ' removed.') })),
+      has: bList.length > 0, none: bList.length === 0,
+      suggest: Object.keys(vegNames).sort().slice(0, 14).map((lc) => ({ name: vegNames[lc], add: () => this.setBrother(tMon, bList.concat([vegNames[lc]]), vegNames[lc] + ' from Brother goes into the week of Mon ' + tSt.getDate() + ' ' + this.MON3[tSt.getMonth()] + '.') })),
+      hasSuggest: Object.keys(vegNames).length > 0
+    };
+    const shopWeeks = [];
+    const goThu = (k) => this.pickTrip(this.thuOf(k));
+
+    const nameOf = (id) => (ids[id] ? ids[id].name : '');
+    const printRows = [];
+    for (let d = 1; d <= this.daysIn(y, m); d++) {
+      const dt = new Date(y, m, d); const key = this.k(dt); const e = s.plans[key] || {};
+      printRows.push({
+        date: this.DOW[dt.getDay()] + ' ' + d,
+        tag: [dt.getDay() === 4 ? 'Shop day' : '', s.nightThemes[key] || ''].filter((t) => t).join(' · '),
+        a: e.eatOut ? 'Eat out' : (e.meal ? nameOf(e.meal) + ' (simple meal)' : nameOf(e.protein)),
+        b: nameOf(e.veg) + ((s.brotherVeg[this.monday(key)] || []).some((v) => ids[e.veg] && this.dishHasVeg(ids[e.veg], v)) ? ' (from Brother)' : ''),
+        c: (e.meal || e.eatOut) ? '–' : nameOf(e.soup),
+        d: e.eatOut ? '' : nameOf(e.extra),
+        bg: (dt.getDay() === 0 || dt.getDay() === 6) ? '#f5f5f5' : '#ffffff'
+      });
+    }
+    const wMon = this.monday(selKey);
+    const waLines = ['*Our Family Dinner Plan*', 'Open the app: ' + this.APP_URL, '', '*This week (from ' + this.dlabel(wMon) + ')*'];
+    for (let i = 0; i < 7; i++) {
+      const key = this.shift(wMon, i); const e = s.plans[key] || {};
+      const names = this.slotsOf(e).concat(e.extra && !e.eatOut ? ['extra'] : []).map((c) => nameOf(e[c])).filter((x) => x);
+      waLines.push('*' + this.dlabel(key) + '*: ' + (e.eatOut ? 'Eat out' : (names.length ? names.join(' + ') : 'Not planned yet')));
+    }
+    const waPlanText = waLines.join('\n');
+    const shopLines = ['*Our Family Dinner Plan*', 'Open the app: ' + this.APP_URL, '', '*Shopping list: ' + shop.title + '*', shop.range, ''];
+    shop.items.filter((i) => !i.checked).forEach((i) => shopLines.push('- ' + i.name));
+    
+    const waShopText = shopLines.join('\n');
+
+    const menuCols = this.KINDS.map((c0) => {
+      const c = { id: c0.id, label: this.LABEL[c0.id] };
+      const list = s.library.filter((d) => d.cat === c.id && (!s.menuTheme || d.theme === s.menuTheme)).sort((a, b) => a.name.localeCompare(b.name));
+      return {
+        title: c.label, bg: this.COL[c.id].bg, fg: this.COL[c.id].fg, count: list.length + (list.length === 1 ? ' dish' : ' dishes'),
+        dishes: list.map((d) => ({
+          name: d.name,
+          meta: (d.theme || 'No theme') + ' · ' + (d.ptype && d.ptype !== 'None' ? d.ptype : 'No main protein') + ' · ' + (d.style || 'Other') + ' · Gravy: ' + (d.gravy ? 'Yes' : 'No') + (d.fav ? ' · Family favourite' : ''),
+          ingList: d.ing || [], hasIng: (d.ing || []).length > 0, noIng: !(d.ing || []).length,
+          fav: d.fav ? 'true' : 'false',
+          favLabel: d.fav ? 'Favourite' : 'Mark favourite',
+          favBg: d.fav ? this.COL[c.id].deep : white, favFg: d.fav ? white : ink, favBorder: d.fav ? this.COL[c.id].deep : '#cacacb',
+          toggleFav: () => this.toggleFav(d.id),
+          edit: () => this.editDish(d.id),
+          remove: () => this.removeDish(d.id)
+        }))
+      };
+    });
+
+    return {
+      tabs: tabs,
+      isPlan: s.tab === 'plan', isShop: s.tab === 'shop', isMenu: s.tab === 'menu',
+      monthLabel: this.MONTHS[m] + ' ' + y,
+      prevMonth: () => this.goMonth(-1),
+      nextMonth: () => this.goMonth(1),
+      replan: () => this.replan(),
+      notice: s.notice, hasNotice: !!s.notice,
+      weeks: weeks, day: day,
+      allDishes: allDishes, dateOptions: dateOptions,
+      craveDish: s.craveDish, craveDate: craveDate,
+      setCraveDish: (ev) => this.setState({ craveDish: ev.target.value }),
+      setCraveDate: (ev) => this.setState({ craveDate: ev.target.value }),
+      addCrave: () => {
+        const dish = ids[s.craveDish];
+        if (!dish) { this.setState({ notice: 'Pick a dish first.' }); return; }
+        if ((s.plans[craveDate] || {}).eatOut) { this.setState({ notice: 'That night is marked Eat out. Untick Eat out first.' }); return; }
+        const u = this.pinDish(craveDate, dish.id);
+        const dt = this.parse(craveDate);
+        this.setState(Object.assign(u, { selected: craveDate, craveDish: '', notice: dish.name + ' is on the menu for ' + this.DOWL[dt.getDay()] + ' ' + dt.getDate() + ' ' + this.MON3[dt.getMonth()] + '.' }));
+      },
+      shop: shop, shopWeeks: shopWeeks, brother: brother,
+      shopDate: thu,
+      setShopDate: (ev) => { const v = ev && ev.target ? ev.target.value : ''; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) goThu(v); },
+      prevThu: () => goThu(this.shift(thu, -7)),
+      nextThu: () => goThu(this.shift(thu, 7)),
+      shopHint: this.parse(thu).getDay() === 4 ? '' : 'Moved to the Thursday of that week.',
+      isPrint: !!s.printMode, notPrint: !s.printMode, printPlan: s.printMode === 'plan', printShop: s.printMode === 'shop',
+      printRows: printRows,
+      printPlanBtn: () => this.openPrint('plan'),
+      printShopBtn: () => this.openPrint('shop'),
+      doPrint: () => { try { window.print(); } catch (e) {} },
+      closePrint: () => this.setState({ printMode: '' }),
+      waFrom: this.dlabel(this.monday(selKey)),
+      waPlan: 'https://wa.me/?text=' + encodeURIComponent(waPlanText),
+      waShop: 'https://wa.me/?text=' + encodeURIComponent(waShopText),
+      copyList: () => {
+        const text = shop.title + '\n' + shop.items.filter((i) => !i.checked).map((i) => '- ' + i.name).join('\n');
+        try {
+          navigator.clipboard.writeText(text).then(() => this.setState({ notice: 'Shopping list copied.' }), () => this.setState({ notice: 'Could not copy here. Select the list and copy it instead.' }));
+        } catch (e) { this.setState({ notice: 'Could not copy here. Select the list and copy it instead.' }); }
+      },
+      clearTicks: () => {
+        const c = {}; Object.keys(s.checked).forEach((key) => { if (key.indexOf(shop.wk + '|') !== 0) c[key] = true; });
+        this.setState({ checked: c });
+      },
+      form: s.form,
+      formTitle: s.form.id ? 'Edit dish' : 'Add a dish your family likes',
+      saveLabel: s.form.id ? 'Save changes' : 'Add dish',
+      editing: !!s.form.id,
+      catOptions: this.KINDS,
+      mealsPerWeek: String(s.mealsPerWeek || 0),
+      setMealsPerWeek: (ev) => this.replan(parseInt(ev.target.value, 10) || 0),
+      ptypeOptions: this.PTYPES,
+      onName: (ev) => this.setForm({ name: ev.target.value }),
+      onCat: (ev) => { const v = ev.target.value; this.setForm(v === 'protein' ? { cat: v } : { cat: v, ptype: this.state.form.ptype === 'Chicken' && !this.state.form.id ? 'None' : this.state.form.ptype }); },
+      onPtype: (ev) => this.setForm({ ptype: ev.target.value }),
+      ingFields: this.padIng(s.form.ing).map((v, i) => ({
+        label: 'Ingredient ' + (i + 1), value: v,
+        ph: ['e.g. Chicken thighs', 'e.g. Ginger', 'e.g. Garlic', 'e.g. Spring onion', 'e.g. Light soy sauce'][i] || '',
+        change: (ev) => { const a = this.padIng(this.state.form.ing); a[i] = ev.target.value; this.setForm({ ing: a }); }
+      })),
+      addIngField: () => { const a = this.padIng(this.state.form.ing); a.push(''); this.setForm({ ing: a }); },
+      onFav: () => this.setForm({ fav: !this.state.form.fav }),
+      onGravy: () => this.setForm({ gravy: !this.state.form.gravy }),
+      gravyText: s.form.gravy ? 'Yes' : 'No',
+      onStyle: (ev) => this.setForm({ style: ev.target.value }),
+      styleOptions: this.STYLES.map((x) => ({ value: x, label: x === 'Other' ? 'Other (braised, boiled, soup, raw)' : x })),
+      saveDish: (ev) => this.saveDish(ev),
+      cancelEdit: () => this.setState({ form: this.blankForm() }),
+      menuCols: menuCols,
+      themeOptions: this.THEMES,
+      onTheme: (ev) => this.setForm({ theme: ev.target.value }),
+      menuFilters: [''].concat(this.THEMES).map((t) => {
+        const on = (s.menuTheme || '') === t;
+        return { label: t || 'All', bg: on ? blue : white, fg: on ? white : ink, border: on ? blue : '#cacacb', pick: () => this.setState({ menuTheme: t }) };
+      })
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('app-template'));
+</script>
+</body>
+</html>
